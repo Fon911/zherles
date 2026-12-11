@@ -1,0 +1,377 @@
+[
+  {
+    "id": "electrician",
+    "test": true,
+    "order": 1,
+    "name": {
+      "ru": "Электромонтёр",
+      "kk": ""
+    },
+    "tags": [
+      "fix",
+      "build"
+    ],
+    "workStyles": [
+      "tech",
+      "outdoor"
+    ],
+    "levels": [
+      "after9",
+      "after11"
+    ],
+    "study": [
+      {
+        "test": true,
+        "level": "after9",
+        "name": {
+          "ru": "Колледж в Караганде — название сверить на официальном сайте",
+          "kk": ""
+        },
+        "url": "",
+        "checkedAt": null
+      }
+    ],
+    "employers": {
+      "test": true,
+      "types": {
+        "ru": "энергокомпании, заводы, ЖКХ, стройки",
+        "kk": ""
+      },
+      "examples": []
+    },
+    "salary": {
+      "krg": {
+        "test": true,
+        "min": 200000,
+        "max": 260000,
+        "n": null,
+        "source": "ТЕСТ",
+        "date": null
+      },
+      "ast": {
+        "test": true,
+        "min": 300000,
+        "max": 400000,
+        "n": null,
+        "source": "ТЕСТ",
+        "date": null
+      },
+      "ala": null
+    },
+    "door": {
+      "test": true,
+      "text": {
+        "ru": "Кружки робототехники и STEM во Дворце школьников «Кәусар»",
+        "kk": ""
+      },
+      "url": "https://www.gov.kz/org/karaganda/press/news/details/1144814?lang=ru",
+      "source": "https://www.gov.kz/org/karaganda/press/news/details/1144814?lang=ru",
+      "checkedAt": null
+    }
+  },
+  {
+    "id": "nurse",
+    "test": true,
+    "order": 2,
+    "name": {
+      "ru": "Медсестра или медбрат",
+      "kk": ""
+    },
+    "tags": [
+      "heal"
+    ],
+    "workStyles": [
+      "people"
+    ],
+    "levels": [
+      "after9",
+      "after11"
+    ],
+    "study": [
+      {
+        "test": true,
+        "level": "after9",
+        "name": {
+          "ru": "Медицинский колледж — название сверить на официальном сайте",
+          "kk": ""
+        },
+        "url": "",
+        "checkedAt": null
+      }
+    ],
+    "employers": {
+      "test": true,
+      "types": {
+        "ru": "больницы, поликлиники, частные клиники",
+        "kk": ""
+      },
+      "examples": []
+    },
+    "salary": {
+      "krg": {
+        "test": true,
+        "min": 170000,
+        "max": 220000,
+        "n": null,
+        "source": "ТЕСТ",
+        "date": null
+      },
+      "ast": null,
+      "ala": null
+    },
+    "door": {
+      "test": true,
+      "text": {
+        "ru": "Профильный медицинский класс: в области 126 профильных классов в 83 школах — спроси у классного руководителя",
+        "kk": ""
+      },
+      "url": "https://www.gov.kz/org/karaganda/press/news/details/1175429?lang=ru",
+      "source": "https://www.gov.kz/org/karaganda/press/news/details/1175429?lang=ru",
+      "checkedAt": null
+    }
+  },
+  {
+    "id": "programmer",
+    "test": true,
+    "order": 3,
+    "name": {
+      "ru": "Программист",
+      "kk": ""
+    },
+    "tags": [
+      "code"
+    ],
+    "workStyles": [
+      "computer"
+    ],
+    "levels": [
+      "after9",
+      "after11"
+    ],
+    "study": [
+      {
+        "test": true,
+        "level": "after9",
+        "name": {
+          "ru": "Колледж (IT-специальность) — название сверить на официальном сайте",
+          "kk": ""
+        },
+        "url": "",
+        "checkedAt": null
+      }
+    ],
+    "employers": {
+      "test": true,
+      "types": {
+        "ru": "IT-компании, банки, отделы IT на заводах",
+        "kk": ""
+      },
+      "examples": []
+    },
+    "salary": {
+      "krg": {
+        "test": true,
+        "min": 250000,
+        "max": 400000,
+        "n": null,
+        "source": "ТЕСТ",
+        "date": null
+      },
+      "ast": null,
+      "ala": null
+    },
+    "door": {
+      "test": true,
+      "text": {
+        "ru": "Кружки робототехники и STEM во Дворце школьников «Кәусар»",
+        "kk": ""
+      },
+      "url": "https://www.gov.kz/org/karaganda/press/news/details/1144814?lang=ru",
+      "source": "https://www.gov.kz/org/karaganda/press/news/details/1144814?lang=ru",
+      "checkedAt": null
+    }
+  },
+  {
+    "id": "teacher",
+    "test": true,
+    "order": 4,
+    "name": {
+      "ru": "Учитель",
+      "kk": ""
+    },
+    "tags": [
+      "teach"
+    ],
+    "workStyles": [
+      "people"
+    ],
+    "levels": [
+      "after11"
+    ],
+    "study": [
+      {
+        "test": true,
+        "level": "after11",
+        "name": {
+          "ru": "Педагогический вуз — название сверить на официальном сайте",
+          "kk": ""
+        },
+        "url": "",
+        "checkedAt": null
+      }
+    ],
+    "employers": {
+      "test": true,
+      "types": {
+        "ru": "школы, колледжи, центры дополнительного образования",
+        "kk": ""
+      },
+      "examples": []
+    },
+    "salary": {
+      "krg": {
+        "test": true,
+        "min": 190000,
+        "max": 260000,
+        "n": null,
+        "source": "ТЕСТ",
+        "date": null
+      },
+      "ast": null,
+      "ala": null
+    },
+    "door": {
+      "test": true,
+      "text": {
+        "ru": "Профильный педагогический класс: в области 126 профильных классов в 83 школах — спроси у классного руководителя",
+        "kk": ""
+      },
+      "url": "https://www.gov.kz/org/karaganda/press/news/details/1175429?lang=ru",
+      "source": "https://www.gov.kz/org/karaganda/press/news/details/1175429?lang=ru",
+      "checkedAt": null
+    }
+  },
+  {
+    "id": "welder",
+    "test": true,
+    "order": 5,
+    "name": {
+      "ru": "Сварщик",
+      "kk": ""
+    },
+    "tags": [
+      "fix"
+    ],
+    "workStyles": [
+      "tech",
+      "outdoor"
+    ],
+    "levels": [
+      "after9"
+    ],
+    "study": [
+      {
+        "test": true,
+        "level": "after9",
+        "name": {
+          "ru": "Колледж в Караганде — название сверить на официальном сайте",
+          "kk": ""
+        },
+        "url": "",
+        "checkedAt": null
+      }
+    ],
+    "employers": {
+      "test": true,
+      "types": {
+        "ru": "заводы, стройки, ремонтные предприятия",
+        "kk": ""
+      },
+      "examples": []
+    },
+    "salary": {
+      "krg": {
+        "test": true,
+        "min": 220000,
+        "max": 300000,
+        "n": null,
+        "source": "ТЕСТ",
+        "date": null
+      },
+      "ast": null,
+      "ala": null
+    },
+    "door": {
+      "test": true,
+      "text": {
+        "ru": "Профильный класс по сварке или строительству вместе с колледжем: в области 126 профильных классов — спроси у классного руководителя",
+        "kk": ""
+      },
+      "url": "https://www.gov.kz/org/karaganda/press/news/details/1175429?lang=ru",
+      "source": "https://www.gov.kz/org/karaganda/press/news/details/1175429?lang=ru",
+      "checkedAt": null
+    }
+  },
+  {
+    "id": "designer",
+    "test": true,
+    "order": 6,
+    "name": {
+      "ru": "Дизайнер",
+      "kk": ""
+    },
+    "tags": [
+      "draw",
+      "build"
+    ],
+    "workStyles": [
+      "computer"
+    ],
+    "levels": [
+      "after9",
+      "after11"
+    ],
+    "study": [
+      {
+        "test": true,
+        "level": "after9",
+        "name": {
+          "ru": "Колледж (дизайн) — название сверить на официальном сайте",
+          "kk": ""
+        },
+        "url": "",
+        "checkedAt": null
+      }
+    ],
+    "employers": {
+      "test": true,
+      "types": {
+        "ru": "студии, типографии, магазины, IT-компании",
+        "kk": ""
+      },
+      "examples": []
+    },
+    "salary": {
+      "krg": {
+        "test": true,
+        "min": 150000,
+        "max": 250000,
+        "n": null,
+        "source": "ТЕСТ",
+        "date": null
+      },
+      "ast": null,
+      "ala": null
+    },
+    "door": {
+      "test": true,
+      "text": {
+        "ru": "Профильный класс вместе с колледжем: в одной из школ Караганды там учат и основам графического дизайна — спроси у классного руководителя",
+        "kk": ""
+      },
+      "url": "https://www.gov.kz/org/karaganda/press/news/details/1175429?lang=ru",
+      "source": "https://www.gov.kz/org/karaganda/press/news/details/1175429?lang=ru",
+      "checkedAt": null
+    }
+  }
+]

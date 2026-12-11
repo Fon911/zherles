@@ -1,0 +1,35 @@
+/* Общие правила страницы. Только токены из theme.css. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+#root {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: var(--sp-4);
+}
+
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 700; margin: 0 0 var(--sp-4); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 600; margin: var(--sp-5) 0 var(--sp-3); }
+
+a { color: var(--c-primary); }
+
+/* Фокус виден всегда: обводка 3 px со сдвигом 2 px */
+:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Только для заглушек каркаса — удалить, когда все экраны готовы */
+.stub a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.stub-footer { margin-top: var(--sp-6); font-size: var(--fs-caption); }

@@ -1,0 +1,8 @@
+{
+  "krg": { "name": { "ru": "Караганда", "kk": "" }, "rent1room": 100000, "rentSource": "ТЕСТ — срез krisha.kz ещё не сделан", "rentDate": null, "rentTest": true,
+           "fareCashless": 120, "fareSource": "finratings.kz: тариф с 03.10.2025", "fareChecked": false },
+  "ast": { "name": { "ru": "Астана", "kk": "" }, "rent1room": 240000, "rentSource": "nur.kz", "rentDate": "2026-10-28", "rentChecked": false,
+           "fareCashless": 150, "fareTest": true },
+  "ala": { "name": { "ru": "Алматы", "kk": "" }, "rent1room": 227500, "rentSource": "nur.kz", "rentDate": "2026-10-28", "rentChecked": false,
+           "fareCashless": 200, "fareTest": true }
+}

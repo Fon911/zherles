@@ -1,0 +1,17 @@
+{
+  "paths": [
+    { "id": "electrician", "test": true, "order": 1, "tags": ["fix", "build"], "workStyles": ["tech", "outdoor"], "levels": ["after9", "after11"] },
+    { "id": "nurse", "test": true, "order": 2, "tags": ["heal"], "workStyles": ["people"], "levels": ["after9", "after11"] },
+    { "id": "programmer", "test": true, "order": 3, "tags": ["code"], "workStyles": ["computer"], "levels": ["after9", "after11"] },
+    { "id": "teacher", "test": true, "order": 4, "tags": ["teach"], "workStyles": ["people"], "levels": ["after11"] },
+    { "id": "welder", "test": true, "order": 5, "tags": ["fix"], "workStyles": ["tech", "outdoor"], "levels": ["after9"] },
+    { "id": "designer", "test": true, "order": 6, "tags": ["draw", "build"], "workStyles": ["computer"], "levels": ["after9", "after11"] }
+  ],
+  "adults": [
+    { "id": "a1", "test": true, "active": true, "pathId": "electrician",
+      "slots": [
+        { "id": "demo-a1-s1", "school": "demo", "date": "2026-12-17", "time": "14:30", "start": "2026-12-17T14:30:00+05:00", "format": "school" }
+      ] },
+    { "id": "a2", "test": true, "active": true, "pathId": "nurse", "slots": [] }
+  ]
+}
