@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Сайт выкладывается только из нашего репозитория. В копии у организаторов хакатона выкладки нет.
+    if: github.repository == 'Fon911/zherles'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
