@@ -20,9 +20,12 @@ export default function Start() {
         <StatusBanner type="error" title={t('start.badLink')}>{t('start.badLinkText')}</StatusBanner>
       )}
 
-      <h1 className="start-title"><Sun /> {t('start.title')}</h1>
-      <p className="start-lead">{t('start.lead')}</p>
-      <Button href="#/q">{t('start.go')}</Button>
+      {/* Синяя шапка (стиль «Небо»): название, подзаголовок и «Начать» */}
+      <div className="start-hero">
+        <h1 className="start-title"><Sun /> {t('start.title')}</h1>
+        <p className="start-lead">{t('start.lead')}</p>
+        <Button href="#/q">{t('start.go')}</Button>
+      </div>
 
       <h2>{t('start.whatTitle')}</h2>
       <ol className="start-points">

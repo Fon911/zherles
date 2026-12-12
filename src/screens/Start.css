@@ -1,9 +1,25 @@
 /* Э1 Старт. Только переменные из theme.css. */
 .start .banner { margin-bottom: var(--sp-4); }
 
-/* Солнце-логотип рядом с названием, синим цветом сайта */
+/* Синяя шапка во всю ширину колонки: выходит за отступы #root и скруглена снизу */
+.start-hero {
+  margin: calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4)) 0;
+  padding: var(--sp-5) var(--sp-4);
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  background: var(--c-primary);
+  color: var(--c-surface);
+}
+/* Плашка «ссылка устарела» стоит над шапкой — тогда шапка уже не прижата к верху */
+.start .banner + .start-hero { margin-top: 0; border-radius: var(--r-md); }
+/* Кнопка в шапке — белая с синим текстом (7.8), обводка фокуса — белая */
+.start-hero .btn-primary { background: var(--c-surface); color: var(--c-primary-press); }
+.start-hero .btn-primary:hover,
+.start-hero .btn-primary:active { background: var(--c-selected-bg); color: var(--c-primary-press); }
+.start-hero :focus-visible { outline-color: var(--c-surface); }
+
+/* Солнце-логотип рядом с названием — жёлтое на синей шапке (4.4 — для рисунка хватает 3) */
 .start-title { display: flex; align-items: center; gap: var(--sp-3); }
-.start-title .sun { flex: none; color: var(--c-primary); }
+.start-title .sun { flex: none; color: var(--c-accent); }
 
 .start-lead {
   margin: 0 0 var(--sp-5);
@@ -11,7 +27,7 @@
   line-height: var(--lh-lead);
 }
 
-/* Три пункта: номер в синем круге, текст рядом */
+/* Три пункта: белый номер в синем круге, текст рядом */
 .start-points {
   list-style: none;
   margin: 0;
@@ -31,8 +47,8 @@
   width: 32px;
   height: 32px;
   border-radius: var(--r-pill);
-  background: var(--c-selected-bg);
-  color: var(--c-primary);
+  background: var(--c-primary);
+  color: var(--c-surface);
   font-weight: 700;
   display: flex;
   align-items: center;
