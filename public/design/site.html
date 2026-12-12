@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- Ф1: как выглядят кнопки, цвета и размеры — страница для команды и жюри.
+     Значения скопированы из src/styles/theme.css и компонентов на 12.12.2026.
+     Поменялись цвета или размеры — пересобрать страницу (Федя). На сам сайт не влияет. -->
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жерлес — пример страницы</title>
+<style>
+/* Токены дизайна «Жерлес» — единственный источник цветов, размеров и отступов.
+   Имена — из спецификации, раздел 7. Их не переименовываем: по ним красит экраны Нурали.
+   Значения — Федя, задание Ф1 (12.12): строгий стиль сайта.
+   - Один основной цвет — синий. Остальное — серые.
+   - Зелёный — только «готово», красный — только ошибка и «денег не хватает».
+   - Жёлтого нет: --c-accent равен синему, «внимание» — серая плашка со значком.
+   - Текст на своём фоне — контраст не меньше 4.5. Это проверяет tests/theme.test.js.
+   Сначала телефон; от 768 px заголовки крупнее (блок @media внизу).
+   В компонентах — только var(--…): своих цветов и «случайных» размеров нет. */
+:root {
+  /* Шрифт — только системный, 0 КБ на загрузку */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+
+  /* Размеры текста в rem — чтобы работал крупный шрифт телефона. Меньше 16 px не делаем. */
+  --fs-caption: 1rem;      --lh-caption: 1.5rem;    /* 16/24 — источники и даты */
+  --fs-body: 1.125rem;     --lh-body: 1.75rem;      /* 18/28 — основной текст */
+  --fs-lead: 1.25rem;      --lh-lead: 1.875rem;     /* 20/30 — подзаголовок, вопрос, город */
+  --fs-h2: 1.5rem;         --lh-h2: 2rem;           /* 24/32, 600 — раздел */
+  --fs-h1: 2rem;           --lh-h1: 2.5rem;         /* 32/40, 700 — экран */
+  --fs-num: 1.75rem;       --lh-num: 2.25rem;       /* 28/36, 700 — «остаётся» в таблице денег */
+
+  /* Цвета: синий + серые. В скобках — контраст с фоном, на котором цвет стоит. */
+  --c-bg: #ffffff;            /* фон страницы; текст на синей кнопке */
+  --c-surface: #f3f4f6;       /* карточки и плашки */
+  --c-text: #111827;          /* основной текст (17.7 на белом) */
+  --c-text-2: #4b5563;        /* подписи и источники (7.6 на белом) */
+  --c-primary: #1f55e0;       /* кнопка, ссылка, выбранное, фокус (6.1 с белым) */
+  --c-primary-press: #1846c2; /* кнопка при наведении и нажатии */
+  --c-selected-bg: #e9effd;   /* фон выбранной плитки и плашки «информация» */
+  --c-accent: #1f55e0;        /* отдельного акцента нет — равен основному */
+  --c-ok: #146c2e;            /* только «готово» (5.8 на своём фоне) */
+  --c-ok-bg: #e8f5ec;
+  --c-warn-text: #111827;     /* «внимание» — без цвета: серая плашка, значок и слово */
+  --c-warn-bg: #f3f4f6;
+  --c-error: #b3261e;         /* только ошибка и «не хватает» (5.7 на своём фоне) */
+  --c-error-bg: #fdecea;
+  --c-border-input: #6b7280;  /* рамка поля, плитки ответа, переключателя языка */
+  --c-divider: #e5e7eb;       /* линии */
+  /* Неактивное состояние — два токена: текст и фон. Неактивность объясняем текстом, а не бледностью. */
+  --c-disabled-text: #4b5563;
+  --c-disabled-bg: #e5e7eb;
+
+  /* Отступы — шкала по 4 px */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px;  --sp-4: 16px;  --sp-5: 24px;  --sp-6: 32px;
+
+  /* Скругления: 8 — кнопки и поля, 12 — плашки и карточки */
+  --r-sm: 8px;  --r-md: 12px;  --r-pill: 999px;
+
+  /* Нажимаемая зона — не меньше 48×48 */
+  --tap: 48px;
+
+  /* Колонка по центру — для жюри на компьютере */
+  --col: 480px;
+}
+
+/* Компьютер: колонка та же, заголовки крупнее — экран дальше от глаз */
+@media (min-width: 768px) {
+  :root {
+    --fs-lead: 1.375rem;   --lh-lead: 2rem;       /* 22/32 */
+    --fs-h2: 2.25rem;      --lh-h2: 2.75rem;      /* 36/44 */
+    --fs-h1: 3rem;         --lh-h1: 3.5rem;       /* 48/56 */
+    --fs-num: 2rem;        --lh-num: 2.5rem;      /* 32/40 */
+  }
+}
+
+/* Общие правила страницы. Только токены из theme.css. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+#root {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: var(--sp-4);
+}
+
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 700; margin: 0 0 var(--sp-4); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 600; margin: var(--sp-5) 0 var(--sp-3); }
+
+a { color: var(--c-primary); }
+
+/* Фокус виден всегда: обводка 3 px со сдвигом 2 px */
+:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Только для заглушек каркаса — удалить, когда все экраны готовы */
+.stub a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.stub-footer { margin-top: var(--sp-6); font-size: var(--fs-caption); }
+
+/* Кнопка: только переменные из theme.css. Высота = 12 + 28 + 12 + рамка 2+2 = 56 px. */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--sp-3) var(--sp-4);
+  border: 2px solid transparent;
+  border-radius: var(--r-sm);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Значок внутри кнопки — отступ до текста */
+.btn svg { flex: none; margin-right: var(--sp-2); }
+
+.btn-primary { background: var(--c-primary); color: var(--c-bg); }
+.btn-primary:hover,
+.btn-primary:active { background: var(--c-primary-press); color: var(--c-bg); }
+
+.btn-secondary { background: var(--c-bg); color: var(--c-primary); border-color: var(--c-primary); }
+.btn-secondary:hover,
+.btn-secondary:active { background: var(--c-selected-bg); color: var(--c-primary-press); border-color: var(--c-primary-press); }
+
+/* Неактивная — серая. Рядом на экране всегда пишем текстом, почему она неактивна. */
+.btn:disabled {
+  background: var(--c-disabled-bg);
+  color: var(--c-disabled-text);
+  border-color: var(--c-disabled-bg);
+  cursor: not-allowed;
+}
+
+/* Две кнопки подряд — небольшой отступ между ними */
+.btn + .btn { margin-top: var(--sp-3); }
+
+/* Плашка-сообщение: сплошной светлый фон, без рамки и тени. Только переменные из theme.css. */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--c-selected-bg);
+  color: var(--c-text);
+}
+
+/* Значок высотой в строку текста — стоит ровно напротив первой строки */
+.banner-icon {
+  flex: none;
+  height: var(--lh-body);
+  margin-right: var(--sp-3);
+  color: var(--c-primary);
+}
+
+.banner-text { min-width: 0; }
+.banner-title { display: block; }
+
+/* Кнопки внутри плашки (например, «Да, стереть») — с отступом сверху */
+.banner-text .btn { margin-top: var(--sp-3); }
+
+.banner-ok { background: var(--c-ok-bg); }
+.banner-ok .banner-icon,
+.banner-ok .banner-title { color: var(--c-ok); }
+
+.banner-warn { background: var(--c-warn-bg); color: var(--c-warn-text); }
+.banner-warn .banner-icon { color: var(--c-warn-text); }
+
+.banner-error { background: var(--c-error-bg); }
+.banner-error .banner-icon,
+.banner-error .banner-title { color: var(--c-error); }
+
+/* Подпись «откуда цифра»: мелкий серый текст. Только переменные из theme.css. */
+.src {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--c-text-2);
+}
+
+.src a { color: var(--c-text-2); }
+
+/* Метка «ТЕСТ»: серая рамка, а не цвет — тестовые цифры видны сразу */
+.tag {
+  display: inline-block;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--c-text-2);
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lead { font-size: var(--fs-lead); line-height: var(--lh-lead); margin: 0 0 var(--sp-5); }
+.hint { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--c-text-2); margin: var(--sp-2) 0 0; }
+.banner + .banner { margin-top: var(--sp-3); }
+.card { background: var(--c-surface); border-radius: var(--r-md); padding: var(--sp-4); }
+.card h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-lead); line-height: var(--lh-lead); }
+.num { display: block; font-size: var(--fs-num); line-height: var(--lh-num); font-weight: 700; font-variant-numeric: tabular-nums; }
+.muted { color: var(--c-text-2); }
+</style></head>
+<body><div id="root">
+<h1>Жерлес</h1>
+<p class="lead">Узнай, кем можно работать в Караганде, и поговори 15 минут со взрослым из этой профессии — в своей школе, вместе с одноклассниками</p>
+<a class="btn btn-primary" href="#">Начать</a>
+<h2>Кнопки</h2>
+<a class="btn btn-primary" href="#">Показать мои пути</a>
+<a class="btn btn-secondary" href="#">Подробнее</a>
+<button class="btn btn-primary" type="button" disabled>Показать мои пути</button>
+<p class="hint">Неактивную кнопку объясняем словами: «Выбери два занятия».</p>
+<h2>Сообщения</h2>
+<div class="banner banner-info"><svg class="banner-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.5v.01"/></svg><div class="banner-text"><b class="banner-title">Можно выбрать только 2</b>Сними одну галочку, чтобы выбрать другое.</div></div><div class="banner banner-ok"><svg class="banner-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l2.8 2.8 5.2-5.8"/></svg><div class="banner-text"><b class="banner-title">Готово</b>Данные стёрты с этого телефона.</div></div><div class="banner banner-warn"><svg class="banner-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19zM12 10v4.5M12 17.2v.01"/></svg><div class="banner-text"><b class="banner-title">Точно стереть?</b>Язык, ответы и заявка пропадут с этого телефона.<button class="btn btn-primary" type="button">Да, стереть</button><button class="btn btn-secondary" type="button">Отмена</button></div></div><div class="banner banner-error"><svg class="banner-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg><div class="banner-text"><b class="banner-title">Не отправилось</b>Проверь интернет и нажми ещё раз.</div></div>
+<h2>Цифра и откуда она</h2>
+<div class="card"><h3>Караганда</h3><span class="muted">Остаётся в месяц</span><span class="num">95&nbsp;000 – 155&nbsp;000&nbsp;₸</span>
+<p class="src"><span class="tag">ТЕСТ</span> — не реальные вакансии</p></div>
+<p class="hint">Пример страницы для показа стиля. Тексты и цифры — тестовые.</p>
+</div>
+<script>{ for (const a of document.querySelectorAll('a[href="#"]')) a.addEventListener('click', e => e.preventDefault()) }</script>
+</body></html>
