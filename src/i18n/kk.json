@@ -1,1 +1,23 @@
-{}
+{
+  "ui.and": " және ",
+  "src.test": "ТЕСТ",
+  "src.notReal": "нақты бос орындар емес",
+  "money.title": "Жұмыстың басындағы ақша",
+  "money.shared": "Пәтерді екеуміз жалдаймыз",
+  "money.salary": "Жалақы",
+  "money.rent": "1 бөлмелі пәтер жалдау",
+  "money.rentHalf": "Жалдау екіге бөлінеді",
+  "money.fare": "Жол ақысы, {trips} сапар",
+  "money.left": "Айына қалатыны",
+  "money.upTo": "{sum} дейін",
+  "money.noData": "дерек жоқ",
+  "money.short": "{sum} жетпейді",
+  "money.shortSome": "Жалақы аз болса, {sum} дейін жетпейді",
+  "money.best": "Ең көп қалатын жер: {city}.",
+  "money.noCompare": "Жалақы туралы дерек жоқ: {cities}. Әзірге олармен салыстыру мүмкін емес.",
+  "money.note": "Салықтар шегерілмеген. Кету де — қалыпты таңдау: мұнда тек сандар, шешім сенікі.",
+  "money.srcTest": "тестілік сан",
+  "money.srcSalary": "Жалақы:",
+  "money.srcRent": "Жалдау:",
+  "money.srcFare": "Жол ақысы:"
+}

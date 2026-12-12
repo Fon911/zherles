@@ -1,1 +1,23 @@
-{}
+{
+  "ui.and": " и ",
+  "src.test": "ТЕСТ",
+  "src.notReal": "не реальные вакансии",
+  "money.title": "Деньги на старте",
+  "money.shared": "Снимаю квартиру вдвоём",
+  "money.salary": "Зарплата",
+  "money.rent": "Аренда 1-комнатной",
+  "money.rentHalf": "Аренда пополам",
+  "money.fare": "Проезд, {trips} поездки",
+  "money.left": "Остаётся в месяц",
+  "money.upTo": "до {sum}",
+  "money.noData": "нет данных",
+  "money.short": "Не хватает {sum}",
+  "money.shortSome": "Если зарплата будет меньше, не хватит до {sum}",
+  "money.best": "Где остаётся больше: {city}.",
+  "money.noCompare": "Нет данных о зарплате: {cities}. Сравнить с ними пока нельзя.",
+  "money.note": "Налоги не вычтены. Уехать — тоже нормальный выбор: здесь только цифры, решать тебе.",
+  "money.srcTest": "тестовая цифра",
+  "money.srcSalary": "Зарплата:",
+  "money.srcRent": "Аренда:",
+  "money.srcFare": "Проезд:"
+}
