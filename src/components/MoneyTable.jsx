@@ -35,8 +35,11 @@ function sourceText(row, salary) {
   const from = (test, source, date) => (test ? t('money.srcTest') : [source, dmy(date)].filter(Boolean).join(', '))
   return [
     t('money.srcSalary') + ' ' + (salary ? from(salary.test, salary.source, salary.date) : t('money.noData')),
-    t('money.srcRent') + ' ' + from(city.rentTest, city.rentSource, city.rentDate),
-    t('money.srcFare') + ' ' + from(city.fareTest, city.fareSource, null),
+    t('money.srcRent') + ' ' + from(city.rentTest, city.rentSource, city.rentDate)
+      + (city.rentChecked === false ? ' (' + t('money.rentUnverified') + ')' : ''),
+    t('money.srcFare') + ' ' + (city.fareChecked === false
+      ? city.fareSource.split(':')[0] + ' (' + t('money.fareUnverified') + ')'
+      : from(city.fareTest, city.fareSource, null)),
   ].join('. ') + '.'
 }
 

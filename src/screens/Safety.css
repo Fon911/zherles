@@ -11,6 +11,15 @@
 .safety .btn { margin-top: var(--sp-3); }
 .safety .src a { display: inline-flex; align-items: center; min-height: var(--tap); }
 
+.safety .report {
+  background: var(--c-surface);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+  margin-top: var(--sp-5);
+}
+.safety .report h2 { margin-top: 0; }
+.safety .report li::marker { color: var(--c-primary-press); font-weight: 700; }
+
 /* Последняя строка — спокойная серая плашка */
 .safety-leave {
   margin-top: var(--sp-6);

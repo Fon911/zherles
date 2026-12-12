@@ -5,6 +5,7 @@
 import { useState } from 'react'
 import config from '../data/config.json'
 import { eraseMyData } from '../logic/eraseMyData.js'
+import { clearTemporaryAnswers } from '../logic/answers.js'
 import { t } from '../components/i18nStub.js' // заглушка — заменить на t() Нурали
 import Button from '../components/Button.jsx'
 import StatusBanner from '../components/StatusBanner.jsx'
@@ -22,6 +23,7 @@ export default function Safety() {
 
   function confirmErase() {
     eraseMyData()
+    clearTemporaryAnswers() // Удаляем и выбор, сделанный с заблокированным хранилищем.
     setErase('done')
   }
 
@@ -46,13 +48,24 @@ export default function Safety() {
       <h2>{t('safety.helpTitle')}</h2>
       <p>{t('safety.helpText')}</p>
       <Button href="tel:111">{t('safety.call')}</Button>
-      {/* Анонимная форма Кости: кнопка появится, когда ссылка будет в config.json */}
-      {config.complaintFormUrl && (
-        <Button variant="secondary" href={config.complaintFormUrl}>{t('safety.report')}</Button>
-      )}
       <SourceNote>
         <a href={SOURCE_111} target="_blank" rel="noopener noreferrer">{t('safety.callSource')}</a>
       </SourceNote>
+
+      {/* Оба языка ведут в одну форму Фёдора. Ответы ученика в ссылку не добавляем. */}
+      {config.complaintFormUrl && (
+        <section className="report" aria-labelledby="report-title">
+          <h2 id="report-title">{t('report.title')}</h2>
+          <p>{t('report.hint')}</p>
+          <ol className="safety-list">
+            <li>{t('report.what')}</li>
+            <li>{t('report.screen')}</li>
+          </ol>
+          <Button variant="secondary" href={config.complaintFormUrl}>
+            {t('safety.report')}
+          </Button>
+        </section>
+      )}
 
       <h2>{t('safety.eraseTitle')}</h2>
       {erase === 'idle' && (

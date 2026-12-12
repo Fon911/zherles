@@ -10,10 +10,10 @@
   "requestFormFields": { "code": "", "slot": "", "grade": "", "q": "", "qOwn": "" },
   "demoNow": "2026-12-15T10:00:00+05:00",
   "schools": [
-    { "id": "demo", "mode": "local", "name": { "ru": "Школа 000 (демо)", "kk": "" } },
-    { "id": "krg-pilot", "mode": "remote", "name": { "ru": "Пилотная школа Караганды", "kk": "" } }
+    { "id": "demo", "mode": "local", "name": { "ru": "Школа 000 (демо)", "kk": "000 мектебі (демо)" } },
+    { "id": "krg-pilot", "mode": "remote", "name": { "ru": "Пилотная школа Караганды", "kk": "Қарағандыдағы пилоттық мектеп" } }
   ],
   "holidays": [["2026-12-28", "2027-01-10"]],
-  "complaintFormUrl": "",
+  "complaintFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLScFT3h4DoqA2RvKsaKdcROBTGvyFDWCzjxgA3haW4NG28ocVA/viewform",
   "baselineFormUrl": ""
 }

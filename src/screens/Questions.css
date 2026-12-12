@@ -1,0 +1,135 @@
+/* Полоски дублируются словами «Вопрос 1 из 3». */
+.quiz-progress,
+.choices,
+.choice {
+  display: grid;
+  gap: var(--sp-2);
+}
+.quiz-progress {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: var(--sp-3);
+}
+.quiz-progress span {
+  height: var(--sp-1);
+  border-radius: var(--r-pill);
+  background: var(--c-divider);
+}
+.quiz-progress .filled {
+  background: var(--c-primary);
+}
+.quiz-step,
+.quiz-hint b {
+  color: var(--c-primary-press);
+}
+.quiz-step,
+.quiz-hint,
+.quiz-actions p,
+.choice {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+.quiz h1 {
+  margin: var(--sp-1) 0 var(--sp-2);
+  letter-spacing: -0.025em;
+}
+.quiz-hint {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--c-text-2);
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-3);
+}
+.choice {
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--tap);
+  padding: var(--sp-3);
+  background: var(--c-surface);
+  border: 2px solid transparent;
+  border-radius: var(--r-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: inherit;
+}
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--c-primary-press);
+  outline-offset: 2px;
+}
+.choice-picture,
+.choice-mark {
+  display: grid;
+  place-items: center;
+}
+.choice-picture {
+  width: var(--sp-6);
+  height: var(--sp-6);
+  border-radius: var(--r-sm);
+  background: var(--c-bg);
+  color: var(--c-primary);
+}
+.choice-mark {
+  width: var(--sp-5);
+  height: var(--sp-5);
+  border: 2px solid var(--c-border-input);
+  border-radius: var(--r-sm);
+}
+.choice-mark .choice-icon {
+  width: var(--sp-4);
+  height: var(--sp-4);
+  stroke-width: 3;
+}
+.choice input[type='radio'] ~ .choice-mark {
+  border-radius: var(--r-pill);
+}
+.choice.chosen {
+  border-color: var(--c-primary);
+  background: var(--c-selected-bg);
+}
+.choice.chosen .choice-mark {
+  background: var(--c-primary);
+  color: var(--c-surface);
+  border-color: var(--c-primary);
+}
+.choice:has(input:disabled) {
+  color: var(--c-text-2);
+  cursor: default;
+}
+.choice input:disabled ~ .choice-picture {
+  color: var(--c-text-2);
+}
+.quiz-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--c-bg);
+  padding: var(--sp-3) 0 max(var(--sp-2), env(safe-area-inset-bottom));
+}
+.quiz-actions p {
+  margin: 0 0 var(--sp-2);
+  color: var(--c-primary-press);
+}
+.quiz .banner {
+  margin-top: var(--sp-2);
+}
+.choice {
+  scroll-margin-bottom: calc(3 * var(--tap));
+}
+@media (max-height: 32rem) {
+  .quiz-actions {
+    position: static;
+  }
+}
+@media (hover: hover) {
+  .choice:has(input:enabled):hover {
+    border-color: var(--c-primary);
+  }
+}

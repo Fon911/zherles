@@ -46,7 +46,8 @@ export default function Path({ params }) {
         {path.study.map((place, i) => (
           <li key={i}>
             <span className="path-level">{t(place.level === 'after11' ? 'path.after11' : 'path.after9')}</span>
-            <b>{pick(place.name)}</b>
+            {/* Пометку для редактора заменяет видимая ученику подпись ТЕСТ ниже. */}
+            <b>{place.test ? pick(place.name).split(' — ')[0] : pick(place.name)}</b>
             {place.url && (
               <a href={place.url} target="_blank" rel="noopener noreferrer">{t('path.site')}</a>
             )}

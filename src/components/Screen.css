@@ -1,0 +1,107 @@
+/* Все размеры текста и цвета берём из темы Феди. */
+.frame {
+  overflow-wrap: anywhere;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.frame .choice-icon {
+  width: var(--sp-5);
+  height: var(--sp-5);
+  flex: none;
+}
+.frame-top,
+.frame-bottom,
+.frame-langs,
+.frame-top a,
+.frame-bottom a {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+.frame-top {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+.frame-top a,
+.frame-bottom a {
+  min-height: var(--tap);
+  color: var(--c-primary-press);
+  font-weight: 600;
+  text-decoration: none;
+}
+.frame-top a:hover,
+.frame-bottom a:hover {
+  text-decoration: underline;
+}
+.frame-langs {
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  gap: 0;
+}
+.frame-langs button {
+  min-height: var(--tap);
+  min-width: var(--tap);
+  border: 0;
+  background: transparent;
+  border-radius: var(--r-pill);
+  color: var(--c-text-2);
+  font: inherit;
+  font-weight: 700;
+  padding: 0 var(--sp-2);
+  cursor: pointer;
+}
+.frame-langs [aria-pressed='true'] {
+  background: var(--c-primary);
+  color: var(--c-surface);
+}
+.frame-bottom {
+  justify-content: center;
+  margin-top: var(--sp-5);
+  border-top: 1px solid var(--c-divider);
+}
+.frame-home .frame-top {
+  margin: calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4)) var(--sp-4);
+  padding: var(--sp-3) var(--sp-4) 0;
+  background: var(--c-primary);
+  color: var(--c-surface);
+}
+.frame-home .frame-langs {
+  background: var(--c-primary-press);
+}
+.frame-home .frame-langs button {
+  color: var(--c-surface);
+}
+.frame-home .frame-langs [aria-pressed='true'] {
+  background: var(--c-surface);
+  color: var(--c-primary-press);
+}
+.frame-home .frame-top :focus-visible {
+  outline-color: var(--c-accent);
+}
+.frame-home .start .banner {
+  margin-top: var(--sp-4);
+}
+.frame button,
+.frame a,
+.frame label {
+  touch-action: manipulation;
+}
+.frame h1,
+.frame h2 {
+  text-wrap: balance;
+  hyphens: auto;
+}
+@media (max-width: 22rem) {
+  .frame-top strong {
+    order: 1;
+    width: 100%;
+    text-align: center;
+  }
+  .frame-home .frame-top strong {
+    width: auto;
+    order: 0;
+  }
+}
