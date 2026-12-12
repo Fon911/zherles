@@ -1,0 +1,68 @@
+<!-- @dsCard group="Экраны" height=560 subtitle="Первый экран: свечение, слово-градиент, вход без регистрации" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero</title>
+<style>
+.demo{max-width:420px;padding:16px}
+.cap{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-2)}
+.cap:first-child{margin-top:0}
+.phone{position:relative;max-width:360px;margin:16px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+.hero{padding:16px 16px 24px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.hero-mark{font-size:18px;line-height:24px;font-weight:700;letter-spacing:-0.03em}
+.hero .t-display{margin:12px 0}
+.hero .zh-lead{margin-bottom:24px}
+.hero .zh-faces{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="hero zh-glow">
+    <div class="hero-top">
+      <b class="hero-mark">Жерлес</b>
+      <div class="zh-lang" id="lang" data-lang="ru" role="group" aria-label="Тіл / Язык">
+        <span class="zh-lang-thumb" aria-hidden="true"></span>
+        <button type="button" data-l="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-l="ru" aria-pressed="true">РУС</button>
+      </div>
+    </div>
+    <p class="zh-eyebrow" data-k="0">Караганда · эфир каждый день</p>
+    <h1 class="t-display" data-k="1">Найди <span class="zh-grad-text">земляка</span> из будущего</h1>
+    <p class="zh-lead" data-k="2">Живой разговор с теми, кто остался, уехал или вернулся. Без регистрации.</p>
+    <button class="zh-btn zh-btn-primary zh-btn-block" type="button"><span class="zh-face"><span class="zh-label" data-k="3">Войти в эфир</span></span></button>
+    <div class="zh-faces">
+      <span class="zh-faces-row"><span class="zh-ava zh-ava-stay" aria-hidden="true">А</span><span class="zh-ava zh-ava-left" aria-hidden="true">Е</span><span class="zh-ava zh-ava-back" aria-hidden="true">Д</span></span>
+      <span data-k="4">3 земляка сейчас в эфире</span>
+      <span class="zh-tag zh-tag-test" style="margin-left:8px">Тест</span>
+    </div>
+  </div>
+</div>
+<script>
+{
+var T = {
+  kk: ['Қарағанды · эфир күн сайын', 'Болашақтағы <span class="zh-grad-text">жерлесіңді</span> тап', 'Қалған, кеткен және оралған адамдармен тірі әңгіме. Тіркеусіз.', 'Эфирге кіру', '3 жерлес қазір эфирде'],
+  ru: ['Караганда · эфир каждый день', 'Найди <span class="zh-grad-text">земляка</span> из будущего', 'Живой разговор с теми, кто остался, уехал или вернулся. Без регистрации.', 'Войти в эфир', '3 земляка сейчас в эфире']
+};
+var box = document.getElementById('lang');
+var els = document.querySelectorAll('[data-k]');
+box.addEventListener('click', function (e) {
+  var btn = e.target.closest('button');
+  if (!btn) return;
+  var l = btn.getAttribute('data-l');
+  box.setAttribute('data-lang', l);
+  var all = box.querySelectorAll('button');
+  for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === btn ? 'true' : 'false');
+  document.documentElement.lang = l;
+  for (var j = 0; j < els.length; j++) {
+    var el = els[j], k = +el.getAttribute('data-k');
+    if (k === 1) el.innerHTML = T[l][k]; else el.textContent = T[l][k];
+    el.classList.remove('zh-swap'); void el.offsetWidth; el.classList.add('zh-swap');
+  }
+});
+}
+</script>
+</body>
+</html>

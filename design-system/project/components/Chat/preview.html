@@ -1,0 +1,39 @@
+<!-- @dsCard group="Чат" height=900 subtitle="Эфир: наставник, школьники, модератор, фильтр контактов" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat</title>
+<style>
+.demo{max-width:420px;padding:16px}
+.cap{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-2)}
+.cap:first-child{margin-top:0}
+.phone{position:relative;max-width:360px;margin:16px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+.chat-head{display:flex;align-items:center;padding:8px 8px 8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.chat-who{flex:1;min-width:0;margin-left:12px}
+.chat-who b{display:block;font-size:16px;line-height:20px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header class="chat-head">
+    <span class="zh-ava zh-ava-sm zh-ava-stay is-live" aria-hidden="true">А</span>
+    <div class="chat-who"><b>Айгерим · энергетик</b><span class="zh-live"><span class="zh-dot"></span>В эфире · 4 из 6</span></div>
+    <button class="zh-btn zh-btn-icon" type="button" aria-label="Пожаловаться" style="background:transparent"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/> <line x1="4" x2="4" y1="22" y2="15"/></svg></button>
+  </header>
+  <p class="zh-shield"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></svg><span>Чат видит модератор. Номера и ссылки скрываются.</span></p>
+  <div class="zh-chat">
+    <p class="zh-sys">Айгерим начала эфир · 15 минут</p>
+    <div class="zh-msg zh-msg-them"><p class="zh-msg-author is-mentor">Айгерим</p><div class="zh-bubble">Привет! Я энергетик на ТЭЦ. Спрашивайте про работу, учёбу и деньги — отвечу честно.</div><p class="zh-msg-meta">18:02</p></div>
+    <div class="zh-msg zh-msg-me"><div class="zh-bubble">Сколько вы получали в первый год?</div><p class="zh-msg-meta">18:03<svg class="zh-ic zh-ic-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 7 17l-5-5"/> <path d="m22 10-7.5 7.5L13 16"/></svg></p></div>
+    <div class="zh-msg zh-msg-them"><p class="zh-msg-author is-mentor">Айгерим</p><div class="zh-bubble">Около 280&nbsp;000&nbsp;₸ на старте, через три года 420&nbsp;000.</div></div>
+    <div class="zh-msg zh-msg-them"><p class="zh-msg-author">Сова_14 · 10 класс</p><div class="zh-bubble">А можно прийти посмотреть станцию?</div></div>
+    <div class="zh-msg zh-msg-them"><p class="zh-msg-author is-mentor">Айгерим</p><div class="zh-bubble">Да, бывают экскурсии. Пишите мне <span class="zh-hidden"><svg class="zh-ic zh-ic-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/> <path d="m2 2 20 20"/></svg>скрыто</span>, но лучше через школу.</div></div>
+    <div class="zh-msg zh-msg-mod"><p class="zh-msg-author"><svg class="zh-ic zh-ic-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></svg>Модератор</p><div class="zh-bubble">Личные контакты скрываются. Экскурсию запишем через школу.</div></div>
+    <div class="zh-msg zh-msg-them"><div class="zh-typing" role="img" aria-label="Айгерим пишет"><i></i><i></i><i></i></div></div>
+    <div class="zh-msg zh-msg-me is-queued"><div class="zh-bubble">Спасибо!</div><p class="zh-msg-meta"><svg class="zh-ic zh-ic-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/> <polyline points="12 6 12 12 16 14"/></svg>Отправится, когда появится сеть</p></div>
+  </div>
+</div>
+</body>
+</html>

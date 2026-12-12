@@ -1,0 +1,50 @@
+<!-- @dsCard group="Действия" height=330 subtitle="Казахский первым, смена без перезагрузки" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangSwitch</title>
+<style>
+.demo{max-width:420px;padding:16px}
+.cap{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-2)}
+.cap:first-child{margin-top:0}
+.phone{position:relative;max-width:360px;margin:16px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="demo">
+  <div class="zh-lang" id="lang" data-lang="kk" role="group" aria-label="Тіл / Язык">
+    <span class="zh-lang-thumb" aria-hidden="true"></span>
+    <button type="button" data-l="kk" aria-pressed="true">ҚАЗ</button>
+    <button type="button" data-l="ru" aria-pressed="false">РУС</button>
+  </div>
+  <h1 class="t-display" id="t" style="margin:24px 0 8px">Болашақтағы <span class="zh-grad-text">жерлесіңді</span> тап</h1>
+  <p class="t-body" id="s" style="margin:0 0 20px;color:var(--ink-2)">Қарағандыда өз жолын таңдаған адамдармен сөйлес.</p>
+  <button class="zh-btn zh-btn-primary zh-btn-block" type="button"><span class="zh-face"><span class="zh-label" id="b">Бастау</span></span></button>
+</div>
+<script>
+{
+var T = {
+  kk: ['Болашақтағы <span class="zh-grad-text">жерлесіңді</span> тап', 'Қарағандыда өз жолын таңдаған адамдармен сөйлес.', 'Бастау'],
+  ru: ['Найди <span class="zh-grad-text">земляка</span> из будущего', 'Поговори с людьми, которые выбрали свою дорогу в Караганде.', 'Начать']
+};
+var box = document.getElementById('lang');
+var els = [document.getElementById('t'), document.getElementById('s'), document.getElementById('b')];
+box.addEventListener('click', function (e) {
+  var btn = e.target.closest('button');
+  if (!btn) return;
+  var l = btn.getAttribute('data-l');
+  box.setAttribute('data-lang', l);
+  var all = box.querySelectorAll('button');
+  for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === btn ? 'true' : 'false');
+  document.documentElement.lang = l;
+  els.forEach(function (el, i) {
+    if (i === 0) el.innerHTML = T[l][i]; else el.textContent = T[l][i];
+    el.classList.remove('zh-swap'); void el.offsetWidth; el.classList.add('zh-swap');
+  });
+});
+}
+</script>
+</body>
+</html>

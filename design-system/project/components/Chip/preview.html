@@ -1,0 +1,54 @@
+<!-- @dsCard group="Действия" height=400 subtitle="Интересы и вопросы-подсказки" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip</title>
+<style>
+.demo{max-width:420px;padding:16px}
+.cap{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-2)}
+.cap:first-child{margin-top:0}
+.phone{position:relative;max-width:360px;margin:16px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="demo">
+  <p class="cap">Что нравится? Можно несколько</p>
+  <div class="zh-chips js-pick">
+    <button class="zh-chip" type="button" aria-pressed="false"><span class="zh-mark"><svg class="zh-ic zh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="zh-ic zh-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Чинить и собирать</button>
+    <button class="zh-chip" type="button" aria-pressed="true"><span class="zh-mark"><svg class="zh-ic zh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="zh-ic zh-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Кодить</button>
+    <button class="zh-chip" type="button" aria-pressed="false"><span class="zh-mark"><svg class="zh-ic zh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="zh-ic zh-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Лечить</button>
+    <button class="zh-chip" type="button" aria-pressed="false"><span class="zh-mark"><svg class="zh-ic zh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="zh-ic zh-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Строить</button>
+    <button class="zh-chip" type="button" aria-pressed="false"><span class="zh-mark"><svg class="zh-ic zh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="zh-ic zh-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Своё дело</button>
+  </div>
+  <p class="cap" lang="kk">Саған не ұнайды?</p>
+  <div class="zh-chips js-pick" lang="kk">
+    <button class="zh-chip" type="button" aria-pressed="false"><span class="zh-mark"><svg class="zh-ic zh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="zh-ic zh-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Жөндеу</button>
+    <button class="zh-chip" type="button" aria-pressed="true"><span class="zh-mark"><svg class="zh-ic zh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="zh-ic zh-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Код жазу</button>
+    <button class="zh-chip" type="button" aria-pressed="false"><span class="zh-mark"><svg class="zh-ic zh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="zh-ic zh-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Емдеу</button>
+    <button class="zh-chip" type="button" aria-pressed="false"><span class="zh-mark"><svg class="zh-ic zh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="zh-ic zh-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Өз ісім</button>
+  </div>
+  <p class="cap">Подсказки смелости · листаются вбок</p>
+  <div class="zh-chips zh-chips-scroll">
+    <button class="zh-chip zh-chip-q" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Сколько вы получали в первый год?</button>
+    <button class="zh-chip zh-chip-q" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Почему вернулись?</button>
+    <button class="zh-chip zh-chip-q" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Можно прийти посмотреть работу?</button>
+  </div>
+  <div class="zh-chips zh-chips-scroll" lang="kk" style="margin-top:4px">
+    <button class="zh-chip zh-chip-q" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Алғашқы жылы қанша алдыңыз?</button>
+    <button class="zh-chip zh-chip-q" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Неге оралдыңыз?</button>
+    <button class="zh-chip zh-chip-q" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Жұмысыңызды көруге бола ма?</button>
+  </div>
+</div>
+<script>
+{
+document.addEventListener('click', function (e) {
+  var chip = e.target.closest('.js-pick .zh-chip');
+  if (!chip) return;
+  chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+});
+}
+</script>
+</body>
+</html>

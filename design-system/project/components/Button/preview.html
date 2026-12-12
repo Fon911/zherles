@@ -1,0 +1,36 @@
+<!-- @dsCard group="Действия" height=420 subtitle="Главная — градиент со свечением, одна на экран" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button</title>
+<style>
+.demo{max-width:420px;padding:16px}
+.cap{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-2)}
+.cap:first-child{margin-top:0}
+.phone{position:relative;max-width:360px;margin:16px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="demo">
+  <p class="cap">Главная · нажми и подержи</p>
+  <button class="zh-btn zh-btn-primary zh-btn-block" type="button"><span class="zh-face"><span class="zh-label">Войти в эфир</span></span></button>
+  <p class="cap">Қазақша — кнопка растёт, текст не обрезается</p>
+  <button class="zh-btn zh-btn-primary zh-btn-block" type="button" lang="kk"><span class="zh-face"><span class="zh-label">Жерлесіңе бірінші сұрағыңды жібер</span></span></button>
+  <p class="cap">Второстепенные</p>
+  <div class="zh-row">
+    <button class="zh-btn zh-btn-secondary" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/> <path d="M15 8h6"/> <path d="M18 5v6"/> <path d="M20.002 14.464a9 9 0 0 0 .738.863A1 1 0 0 1 20 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 8.75-5.332"/></svg><span>Напомнить</span></button>
+    <button class="zh-btn zh-btn-tint zh-btn-sm" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Написать лично</span></button>
+    <button class="zh-btn zh-btn-ghost" type="button">Позже</button>
+    <button class="zh-btn zh-btn-icon" type="button" aria-label="Закрыть"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button>
+  </div>
+  <p class="cap">Опасная, недоступная, загрузка</p>
+  <div class="zh-row">
+    <button class="zh-btn zh-btn-danger zh-btn-sm" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/> <line x1="4" x2="4" y1="22" y2="15"/></svg><span>Пожаловаться</span></button>
+    <button class="zh-btn zh-btn-primary zh-btn-sm" type="button" disabled><span class="zh-face"><span class="zh-label">Эфир закончился</span></span></button>
+    <button class="zh-btn zh-btn-primary zh-btn-sm is-loading" type="button" aria-busy="true"><span class="zh-face"><span class="zh-label">Отправляем</span><span class="zh-spin" aria-hidden="true"></span></span></button>
+  </div>
+</div>
+</body>
+</html>

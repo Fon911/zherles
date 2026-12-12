@@ -1,0 +1,203 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T07:00:30Z"
+  },
+  "title": "Жерлес",
+  "namespace": "Zherles",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Icons"
+  ],
+  "assetGroups": {
+    "Icons": {
+      "name": "Icons",
+      "tile": "s",
+      "order": [
+        "house.svg",
+        "plane-takeoff.svg",
+        "undo-2.svg",
+        "message-circle.svg",
+        "send-horizontal.svg",
+        "shield-check.svg",
+        "flag.svg",
+        "bell-plus.svg",
+        "dice-5.svg",
+        "wifi-off.svg",
+        "clock.svg",
+        "timer.svg",
+        "check.svg",
+        "check-check.svg",
+        "x.svg",
+        "chevron-right.svg",
+        "chevron-down.svg",
+        "share-2.svg",
+        "eye-off.svg",
+        "plus.svg",
+        "users.svg",
+        "map-pin.svg",
+        "wallet.svg",
+        "languages.svg"
+      ],
+      "files": {
+        "house.svg": {
+          "name": "house.svg",
+          "blob": "5c82f0b29a6ff75f581ef9d5d238c7e4",
+          "size": 409,
+          "type": "image/svg+xml"
+        },
+        "plane-takeoff.svg": {
+          "name": "plane-takeoff.svg",
+          "blob": "e7983541d5eafb1bc3abe042f0ad18a6",
+          "size": 520,
+          "type": "image/svg+xml"
+        },
+        "undo-2.svg": {
+          "name": "undo-2.svg",
+          "blob": "2485608ff010960953b735163b87a786",
+          "size": 328,
+          "type": "image/svg+xml"
+        },
+        "message-circle.svg": {
+          "name": "message-circle.svg",
+          "blob": "0049b0f5c2c65e08dec17f75c61501c6",
+          "size": 276,
+          "type": "image/svg+xml"
+        },
+        "send-horizontal.svg": {
+          "name": "send-horizontal.svg",
+          "blob": "6f0af1ec121c67391382bc845d4a3895",
+          "size": 405,
+          "type": "image/svg+xml"
+        },
+        "shield-check.svg": {
+          "name": "shield-check.svg",
+          "blob": "9884529b2ba851519f5d277dbd0b2dda",
+          "size": 440,
+          "type": "image/svg+xml"
+        },
+        "flag.svg": {
+          "name": "flag.svg",
+          "blob": "67e06b1eafed112e52293e9a0e110248",
+          "size": 339,
+          "type": "image/svg+xml"
+        },
+        "bell-plus.svg": {
+          "name": "bell-plus.svg",
+          "blob": "b74ed92025a523c81a0f48c46b6483ff",
+          "size": 463,
+          "type": "image/svg+xml"
+        },
+        "dice-5.svg": {
+          "name": "dice-5.svg",
+          "blob": "de6a9d4c57013d2669fa1c9d417e5494",
+          "size": 433,
+          "type": "image/svg+xml"
+        },
+        "wifi-off.svg": {
+          "name": "wifi-off.svg",
+          "blob": "95ecf67ecb55d25c30e84c974eb74051",
+          "size": 540,
+          "type": "image/svg+xml"
+        },
+        "clock.svg": {
+          "name": "clock.svg",
+          "blob": "844fb34c2b7da117ddaa1f2dff25205f",
+          "size": 309,
+          "type": "image/svg+xml"
+        },
+        "timer.svg": {
+          "name": "timer.svg",
+          "blob": "67e441193dd4cf3e3c0b32dce1ccbd96",
+          "size": 352,
+          "type": "image/svg+xml"
+        },
+        "check.svg": {
+          "name": "check.svg",
+          "blob": "0ce9374fb88625dd4a71299ede261834",
+          "size": 252,
+          "type": "image/svg+xml"
+        },
+        "check-check.svg": {
+          "name": "check-check.svg",
+          "blob": "7fbf3519c5e2896a060aacf202e228dc",
+          "size": 299,
+          "type": "image/svg+xml"
+        },
+        "x.svg": {
+          "name": "x.svg",
+          "blob": "71e2027d855c04c949a1bb3278e77f54",
+          "size": 274,
+          "type": "image/svg+xml"
+        },
+        "chevron-right.svg": {
+          "name": "chevron-right.svg",
+          "blob": "ff1aa25c3cd0c93c2525d8ba0836b7c8",
+          "size": 258,
+          "type": "image/svg+xml"
+        },
+        "chevron-down.svg": {
+          "name": "chevron-down.svg",
+          "blob": "2933d8aefd1fdaaa8282ec155b509946",
+          "size": 256,
+          "type": "image/svg+xml"
+        },
+        "share-2.svg": {
+          "name": "share-2.svg",
+          "blob": "6fcaff2826a312829cfed26bc611f9be",
+          "size": 459,
+          "type": "image/svg+xml"
+        },
+        "eye-off.svg": {
+          "name": "eye-off.svg",
+          "blob": "84ebdf96908fec4738fd7fc19138f024",
+          "size": 534,
+          "type": "image/svg+xml"
+        },
+        "plus.svg": {
+          "name": "plus.svg",
+          "blob": "b6245acc6cbaf24a99cedfe47b866399",
+          "size": 273,
+          "type": "image/svg+xml"
+        },
+        "users.svg": {
+          "name": "users.svg",
+          "blob": "ec8afed712742acc6d0106b6378e4494",
+          "size": 411,
+          "type": "image/svg+xml"
+        },
+        "map-pin.svg": {
+          "name": "map-pin.svg",
+          "blob": "d3bfa1e7c034fed61c5c08bf7ac8a105",
+          "size": 381,
+          "type": "image/svg+xml"
+        },
+        "wallet.svg": {
+          "name": "wallet.svg",
+          "blob": "c6b80aaf93b86a9b90c03e3af54bb553",
+          "size": 406,
+          "type": "image/svg+xml"
+        },
+        "languages.svg": {
+          "name": "languages.svg",
+          "blob": "7801a07cff7b5acebb388bc8ff274af1",
+          "size": 404,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "sections": []
+  },
+  "lastChange": {
+    "at": "2026-12-12T07:52:00Z",
+    "by": "Claude",
+    "note": "Группа «Логотип»: обзор и 7 вариантов знака с макетами (заставка, рабочий стол, уведомления, вкладка, мерч), референсами и оценкой",
+    "via": "Claude Code"
+  }
+}

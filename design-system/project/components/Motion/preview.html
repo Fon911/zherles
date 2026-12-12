@@ -1,0 +1,79 @@
+<!-- @dsCard group="Движение" height=800 subtitle="Длительности, кривые и примеры с повтором" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion</title>
+<style>
+.demo{max-width:420px;padding:16px}
+.cap{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-2)}
+.cap:first-child{margin-top:0}
+.phone{position:relative;max-width:360px;margin:16px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+.mo{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.mo-txt{flex:1;min-width:0;padding-right:12px}
+.mo-txt b{display:block;font-size:15px;line-height:20px}
+.mo-txt span{display:block;font-size:13px;line-height:18px;color:var(--ink-2)}
+.mo-demo{position:relative;display:flex;align-items:center;justify-content:flex-end;flex:none;width:170px;min-height:48px}
+.mo-demo > * + *{margin-left:8px}
+.rep{width:40px;min-height:40px}
+.stage{position:relative;height:120px;overflow:hidden;margin-top:12px;border:1px solid var(--line);border-radius:22px}
+.stage .zh-toast{position:absolute}
+</style>
+</head>
+<body>
+<div class="demo">
+  <div class="mo"><div class="mo-txt"><b>Нажатие</b><span>90ms · scale 0.97</span></div><div class="mo-demo"><button class="zh-btn zh-btn-primary zh-btn-sm" type="button"><span class="zh-face"><span>Нажми</span></span></button></div></div>
+  <div class="mo"><div class="mo-txt"><b>Выбор чипса</b><span>220ms · ease-pop · галочка</span></div><div class="mo-demo"><button class="zh-chip js-tg" type="button" aria-pressed="false"><span class="zh-mark"><svg class="zh-ic zh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="zh-ic zh-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Кодить</button></div></div>
+  <div class="mo"><div class="mo-txt"><b>Язык</b><span>220ms · бегунок едет</span></div><div class="mo-demo"><div class="zh-lang js-lang" data-lang="kk"><span class="zh-lang-thumb"></span><button type="button" aria-pressed="true">ҚАЗ</button><button type="button" aria-pressed="false">РУС</button></div></div></div>
+  <div class="mo"><div class="mo-txt"><b>Пульс эфира</b><span>1.6s · бесконечно · волна</span></div><div class="mo-demo"><span class="zh-live"><span class="zh-dot"></span>В эфире</span></div></div>
+  <div class="mo"><div class="mo-txt"><b>Кольцо эфира</b><span>3s · бесконечно · одно на экран</span></div><div class="mo-demo"><span class="zh-ava zh-ava-stay is-live is-spin" aria-hidden="true">А</span></div></div>
+  <div class="mo"><div class="mo-txt"><b>Печатает</b><span>0.9s · три точки</span></div><div class="mo-demo"><span class="zh-typing"><i></i><i></i><i></i></span></div></div>
+  <div class="mo"><div class="mo-txt"><b>Новое сообщение</b><span>220ms · снизу на 8px</span></div><div class="mo-demo"><div class="zh-msg zh-msg-me" id="msg" style="margin:0"><div class="zh-bubble">Привет!</div></div><button class="zh-btn zh-btn-icon rep" type="button" data-r="msg" aria-label="Повторить"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button></div></div>
+  <div class="mo"><div class="mo-txt"><b>Искры первого вопроса</b><span>420ms · один раз</span></div><div class="mo-demo"><button class="zh-send" type="button" id="spark" aria-label="Отправить"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/> <path d="M6 12h16"/></svg></button></div></div>
+  <div class="mo"><div class="mo-txt"><b>Кубик ника</b><span>320ms · ease-pop</span></div><div class="mo-demo"><button class="zh-btn zh-btn-icon" type="button" id="dice" aria-label="Другой ник"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/> <path d="M16 8h.01"/> <path d="M8 8h.01"/> <path d="M8 16h.01"/> <path d="M16 16h.01"/> <path d="M12 12h.01"/></svg></button></div></div>
+  <div class="mo"><div class="mo-txt"><b>Скелетон</b><span>1.2s · дышит весь блок</span></div><div class="mo-demo"><div class="zh-skel-group" style="width:120px"><span class="zh-skel" style="height:12px"></span><span class="zh-skel" style="height:12px;width:70%;margin-top:6px"></span></div></div></div>
+  <div class="mo" style="border:0"><div class="mo-txt"><b>Тост</b><span>220ms · снизу на 16px · 2.5 с</span></div><div class="mo-demo"><button class="zh-btn zh-btn-secondary zh-btn-sm" type="button" id="tbtn">Показать</button></div></div>
+  <div class="stage"><div class="zh-toast is-open" id="toast" role="status"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Напоминание добавлено</span></div></div>
+</div>
+<script>
+{
+function again(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  var chip = t.closest('.js-tg');
+  if (chip) chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  var lb = t.closest('.js-lang button');
+  if (lb) {
+    var box = lb.parentNode, bs = box.querySelectorAll('button');
+    box.setAttribute('data-lang', lb === bs[0] ? 'kk' : 'ru');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i] === lb ? 'true' : 'false');
+  }
+  if (t.closest('[data-r="msg"]')) {
+    var msg = document.getElementById('msg');
+    msg.style.animation = 'none'; void msg.offsetWidth; msg.style.animation = '';
+  }
+  var sp = t.closest('#spark');
+  if (sp) {
+    var s = document.createElement('span');
+    s.className = 'zh-burst';
+    s.innerHTML = new Array(9).join('<b><i></i></b>');
+    sp.appendChild(s);
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 500);
+  }
+  var d = t.closest('#dice');
+  if (d) again(d, 'zh-roll');
+  if (t.closest('#tbtn')) {
+    var toast = document.getElementById('toast');
+    toast.classList.remove('is-open');
+    clearTimeout(window.__tt);
+    window.__tt = setTimeout(function () {
+      toast.classList.add('is-open');
+      window.__tt = setTimeout(function () { toast.classList.remove('is-open'); }, 2500);
+    }, 260);
+  }
+});
+}
+</script>
+</body>
+</html>

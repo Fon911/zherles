@@ -1,0 +1,49 @@
+<!-- @dsCard group="Обратная связь" height=560 subtitle="Жалоба на сообщение" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet</title>
+<style>
+.demo{max-width:420px;padding:16px}
+.cap{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-2)}
+.cap:first-child{margin-top:0}
+.phone{position:relative;max-width:360px;margin:16px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+.phone{height:520px}
+.under{padding:16px}
+.phone .zh-sheet-wrap{position:absolute}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="under">
+    <p class="t-body" style="margin:0 0 12px;color:var(--ink-2)">Открой шторку снова:</p>
+    <button class="zh-btn zh-btn-danger zh-btn-sm" type="button" id="open"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/> <line x1="4" x2="4" y1="22" y2="15"/></svg><span>Пожаловаться</span></button>
+  </div>
+  <div class="zh-sheet-wrap is-open" id="sw">
+    <div class="zh-backdrop" data-close></div>
+    <div class="zh-sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+      <div class="zh-grip"></div>
+      <h2 class="zh-sheet-title" id="st">Пожаловаться на сообщение</h2>
+      <p class="zh-help" style="margin:0 0 16px">Модератор проверит сообщение. Автор не узнает, кто пожаловался.</p>
+      <label class="zh-option"><input type="radio" name="r" checked><span class="zh-radio"></span>Просит номер или соцсети</label>
+      <label class="zh-option"><input type="radio" name="r"><span class="zh-radio"></span>Грубость или давление</label>
+      <label class="zh-option"><input type="radio" name="r"><span class="zh-radio"></span>Другое</label>
+      <div class="zh-stack" style="margin-top:20px">
+        <button class="zh-btn zh-btn-danger zh-btn-block" type="button" data-close><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/> <line x1="4" x2="4" y1="22" y2="15"/></svg><span>Отправить жалобу</span></button>
+        <button class="zh-btn zh-btn-ghost zh-btn-block" type="button" data-close>Отмена</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+{
+var sw = document.getElementById('sw');
+document.getElementById('open').addEventListener('click', function () { sw.classList.add('is-open'); });
+sw.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) sw.classList.remove('is-open'); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sw.classList.remove('is-open'); });
+}
+</script>
+</body>
+</html>

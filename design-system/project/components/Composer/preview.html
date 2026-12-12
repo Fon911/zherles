@@ -1,0 +1,89 @@
+<!-- @dsCard group="Чат" height=520 subtitle="Подсказки, поле, отправка с искрами" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composer</title>
+<style>
+.demo{max-width:420px;padding:16px}
+.cap{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-2)}
+.cap:first-child{margin-top:0}
+.phone{position:relative;max-width:360px;margin:16px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+.feed{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="zh-chat feed" id="feed">
+    <p class="zh-sys">Задай первый вопрос — Айгерим ответит в эфире</p>
+  </div>
+  <div class="zh-composer">
+    <div class="zh-chips zh-chips-scroll" id="qs">
+      <button class="zh-chip zh-chip-q" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Сколько вы получали в первый год?</button>
+      <button class="zh-chip zh-chip-q" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Что учить уже в школе?</button>
+      <button class="zh-chip zh-chip-q" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Можно прийти посмотреть работу?</button>
+    </div>
+    <form class="zh-composer-row" id="f">
+      <label class="zh-sr" for="m">Сообщение</label>
+      <textarea class="zh-input-msg" id="m" rows="1" placeholder="Твой вопрос…"></textarea>
+      <button class="zh-send" id="send" type="submit" aria-label="Отправить" disabled><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/> <path d="M6 12h16"/></svg></button>
+    </form>
+    <p class="zh-hint"><svg class="zh-ic zh-ic-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></svg>Номера и ссылки скрываются автоматически</p>
+  </div>
+</div>
+<script>
+{
+var feed = document.getElementById('feed');
+var m = document.getElementById('m');
+var send = document.getElementById('send');
+var first = true;
+var HIDE = /(\+?7|8)[\s()-]*\d{3}[\s()-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}|https?:\/\/\S+|@[A-Za-z0-9_]{3,}/g;
+function sync() {
+  send.disabled = !m.value.trim();
+  m.style.height = 'auto';
+  m.style.height = Math.min(m.scrollHeight + 4, 120) + 'px';
+}
+function bubble(text) {
+  var wrap = document.createElement('div');
+  wrap.className = 'zh-msg zh-msg-me';
+  var b = document.createElement('div');
+  b.className = 'zh-bubble';
+  var last = 0, mt;
+  HIDE.lastIndex = 0;
+  while ((mt = HIDE.exec(text))) {
+    b.appendChild(document.createTextNode(text.slice(last, mt.index)));
+    var h = document.createElement('span');
+    h.className = 'zh-hidden';
+    h.textContent = 'скрыто';
+    b.appendChild(h);
+    last = mt.index + mt[0].length;
+  }
+  b.appendChild(document.createTextNode(text.slice(last)));
+  wrap.appendChild(b);
+  feed.appendChild(wrap);
+}
+function burst(btn) {
+  var s = document.createElement('span');
+  s.className = 'zh-burst';
+  s.innerHTML = new Array(9).join('<b><i></i></b>');
+  btn.appendChild(s);
+  setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 500);
+}
+function submit(text) {
+  if (!text.trim()) return;
+  bubble(text.trim());
+  if (first) { burst(send); first = false; }
+  m.value = '';
+  sync();
+}
+m.addEventListener('input', sync);
+document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); submit(m.value); });
+document.getElementById('qs').addEventListener('click', function (e) {
+  var c = e.target.closest('.zh-chip-q');
+  if (c) submit(c.textContent);
+});
+}
+</script>
+</body>
+</html>

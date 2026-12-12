@@ -1,0 +1,37 @@
+<!-- @dsCard group="Земляки" height=330 subtitle="В эфире сейчас и следующий эфир" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveBadge</title>
+<style>
+.demo{max-width:420px;padding:16px}
+.cap{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-2)}
+.cap:first-child{margin-top:0}
+.phone{position:relative;max-width:360px;margin:16px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="demo">
+  <p class="cap">Идёт эфир</p>
+  <span class="zh-live"><span class="zh-dot"></span>В эфире · 3 школьника</span>
+  <p class="cap">Аватары: в эфире только первый, кольцо крутится</p>
+  <div class="zh-row">
+    <span class="zh-ava zh-ava-stay is-live is-spin" aria-hidden="true">А</span>
+    <span class="zh-ava zh-ava-left" aria-hidden="true">Е</span>
+    <span class="zh-ava zh-ava-back" aria-hidden="true">Д</span>
+  </div>
+  <p class="cap">Следующий эфир</p>
+  <div class="zh-row">
+    <span class="zh-next"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/> <polyline points="12 6 12 12 16 14"/></svg>Эфир чт 19:00</span>
+    <button class="zh-btn zh-btn-ghost zh-btn-sm" type="button"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/> <path d="M15 8h6"/> <path d="M18 5v6"/> <path d="M20.002 14.464a9 9 0 0 0 .738.863A1 1 0 0 1 20 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 8.75-5.332"/></svg><span>Напомнить</span></button>
+  </div>
+  <p class="cap">Қазақша · точка без волны</p>
+  <div class="zh-row" lang="kk">
+    <span class="zh-live"><span class="zh-dot is-still"></span>Эфирде · 3 оқушы</span>
+    <span class="zh-next"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/> <line x1="12" x2="15" y1="14" y2="11"/> <circle cx="12" cy="14" r="8"/></svg>15 минут қалды</span>
+  </div>
+</div>
+</body>
+</html>

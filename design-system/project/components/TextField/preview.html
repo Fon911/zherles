@@ -1,0 +1,61 @@
+<!-- @dsCard group="Формы" height=560 subtitle="Ник, класс, район, ошибка" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextField</title>
+<style>
+.demo{max-width:420px;padding:16px}
+.cap{margin:20px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-2)}
+.cap:first-child{margin-top:0}
+.phone{position:relative;max-width:360px;margin:16px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="demo zh-stack">
+  <div class="zh-field">
+    <label class="zh-label" for="nick">Твой ник в эфире</label>
+    <div class="zh-nick">
+      <input class="zh-input" id="nick" value="Барс_27" readonly>
+      <button class="zh-btn zh-btn-icon" id="dice" type="button" aria-label="Другой ник"><svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/> <path d="M16 8h.01"/> <path d="M8 8h.01"/> <path d="M8 16h.01"/> <path d="M16 16h.01"/> <path d="M12 12h.01"/></svg></button>
+    </div>
+    <p class="zh-help">Настоящее имя не нужно. Нажми на кубик, чтобы сменить.</p>
+  </div>
+  <div class="zh-field">
+    <label class="zh-label" for="cls">Класс</label>
+    <div class="zh-select">
+      <select class="zh-input" id="cls"><option>8 класс</option><option selected>9 класс</option><option>10 класс</option><option>11 класс</option></select>
+      <svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+  </div>
+  <div class="zh-field">
+    <label class="zh-label" for="dist">Район — по желанию</label>
+    <div class="zh-select">
+      <select class="zh-input" id="dist" aria-describedby="dh"><option>Не скажу</option><option selected>Майкудук</option><option>Юго-Восток</option><option>Пришахтинск</option><option>Сортировка</option><option>Фёдоровка</option><option>Старый город</option><option>Новый город</option></select>
+      <svg class="zh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <p class="zh-help" id="dh">Нужен только для подбора земляков на твоём телефоне.</p>
+  </div>
+  <div class="zh-field">
+    <label class="zh-label" for="q">Вопрос наставнику</label>
+    <input class="zh-input is-error" id="q" value="напишите мне 8 777 123 45 67" aria-invalid="true" aria-describedby="qe">
+    <p class="zh-help is-error" id="qe">Номер будет скрыт. Договоритесь в эфире или через школу.</p>
+  </div>
+</div>
+<script>
+{
+var names = ['Барс_27', 'Тұлпар_08', 'Бүркіт_31', 'Сова_14', 'Түлкі_19', 'Қасқыр_22'];
+var k = 0;
+var nick = document.getElementById('nick');
+var dice = document.getElementById('dice');
+dice.addEventListener('click', function () {
+  k = (k + 1) % names.length;
+  nick.value = names[k];
+  dice.classList.remove('zh-roll'); void dice.offsetWidth; dice.classList.add('zh-roll');
+  nick.classList.remove('zh-swap'); void nick.offsetWidth; nick.classList.add('zh-swap');
+});
+}
+</script>
+</body>
+</html>
