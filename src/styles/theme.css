@@ -1,8 +1,8 @@
 /* Токены дизайна «Жерлес» — единственный источник цветов, размеров и отступов.
    Имена — из спецификации, раздел 7. Их не переименовываем.
-   ЦВЕТА СЕЙЧАС — СЕРЫЕ ЗАГЛУШКИ каркаса. Настоящие значения — из спецификации,
-   раздел 7; их ставит Федя в сб 14:00–14:30, капитан утверждает вместе с макетами
-   в 15:00. Никита проверяет, что имена остались прежними.
+   Цвета — палитра «Көк аспан» из дизайн-системы (design-system/README.md,
+   онлайн: https://claude.ai/artifact/DC7RhmNQ2NXHt6cXA3mkZ3). Поставил Федя;
+   капитан утверждает вместе с макетами. Имена прежние.
    В компонентах — только var(--…): своих цветов и «случайных» размеров нет. */
 :root {
   /* Шрифт — только системный, 0 КБ на загрузку */
@@ -16,26 +16,26 @@
   --fs-h1: 1.5rem;         --lh-h1: 2rem;           /* 24/32, 700 */
   --fs-num: 1.25rem;       --lh-num: 1.75rem;       /* 20/28, 700, цифры одной ширины */
 
-  /* Цвета — ЗАГЛУШКИ (оттенки серого). Значения заменит Федя. */
-  --c-bg: #ffffff;
-  --c-surface: #f2f2f2;
-  --c-text: #1a1a1a;
-  --c-text-2: #4d4d4d;
-  --c-primary: #333333;
-  --c-primary-press: #1a1a1a;
-  --c-selected-bg: #e6e6e6;
-  --c-accent: #cccccc;
-  --c-ok: #333333;
-  --c-ok-bg: #eeeeee;
-  --c-warn-text: #333333;
-  --c-warn-bg: #eeeeee;
-  --c-error: #333333;
-  --c-error-bg: #eeeeee;
-  --c-border-input: #6b6b6b;
-  --c-divider: #dddddd;
+  /* Цвета «Көк аспан». В комментарии — имя токена в дизайн-системе. Контраст текста ≥ 4.5:1 на --c-bg и --c-surface. */
+  --c-bg: #f2f5f9;  /* bg */
+  --c-surface: #ffffff;  /* surface */
+  --c-text: #0b1a33;  /* ink */
+  --c-text-2: #566579;  /* ink-2 */
+  --c-primary: #1f55e0;  /* brand */
+  --c-primary-press: #1846c2;  /* brand, темнее на 10% */
+  --c-selected-bg: #e3ecff;  /* brand-soft */
+  --c-accent: #ffc83d;      /* sun — солнце с флага. Только фон и декор, НЕ текст (1.5:1 на белом) */
+  --c-ok: #16633a;  /* success-ink */
+  --c-ok-bg: #dcf2e4;  /* success-soft */
+  --c-warn-text: #6e4a00;  /* warning-ink */
+  --c-warn-bg: #fff0c4;  /* warning-soft */
+  --c-error: #ae1d31;  /* danger-ink */
+  --c-error-bg: #fde3e6;  /* danger-soft */
+  --c-border-input: #737f90;  /* line-strong */
+  --c-divider: #dde4ec;  /* line */
   /* Неактивное состояние — два токена: текст и фон. Неактивность объясняем текстом, а не бледностью. */
-  --c-disabled-text: #4d4d4d;
-  --c-disabled-bg: #e5e5e5;
+  --c-disabled-text: #566579;  /* ink-2 */
+  --c-disabled-bg: #e8edf4;  /* surface-2 */
 
   /* Отступы — шкала по 4 px */
   --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px;  --sp-4: 16px;  --sp-5: 24px;  --sp-6: 32px;
