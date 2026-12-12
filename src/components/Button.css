@@ -1,4 +1,4 @@
-/* Кнопка: только переменные из theme.css. Высота = 12 + 28 + 12 + рамка 2+2 = 56 px. */
+/* Кнопка: только переменные из theme.css. Высота = 12 + 28 + 12 + рамка 2+2 = 56 px. Круглые края — стиль «Небо». */
 .btn {
   display: flex;
   align-items: center;
@@ -7,7 +7,7 @@
   min-height: var(--tap);
   padding: var(--sp-3) var(--sp-4);
   border: 2px solid transparent;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   font-family: var(--font);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -20,11 +20,11 @@
 /* Значок внутри кнопки — отступ до текста */
 .btn svg { flex: none; margin-right: var(--sp-2); }
 
-.btn-primary { background: var(--c-primary); color: var(--c-bg); }
+.btn-primary { background: var(--c-primary); color: var(--c-surface); }
 .btn-primary:hover,
-.btn-primary:active { background: var(--c-primary-press); color: var(--c-bg); }
+.btn-primary:active { background: var(--c-primary-press); color: var(--c-surface); }
 
-.btn-secondary { background: var(--c-bg); color: var(--c-primary); border-color: var(--c-primary); }
+.btn-secondary { background: var(--c-surface); color: var(--c-primary); border-color: var(--c-primary); }
 .btn-secondary:hover,
 .btn-secondary:active { background: var(--c-selected-bg); color: var(--c-primary-press); border-color: var(--c-primary-press); }
 

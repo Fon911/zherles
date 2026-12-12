@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Ф1: как выглядят кнопки, цвета и размеры — страница для команды и жюри.
-     Значения скопированы из src/styles/theme.css и компонентов на 12.12.2026.
+     Значения скопированы из src/styles/theme.css и компонентов на 12.12.2026 (стиль «Небо»).
      Поменялись цвета или размеры — пересобрать страницу (Федя). На сам сайт не влияет. -->
 <html lang="ru">
 <head>
@@ -10,10 +10,11 @@
 <style>
 /* Токены дизайна «Жерлес» — единственный источник цветов, размеров и отступов.
    Имена — из спецификации, раздел 7. Их не переименовываем: по ним красит экраны Нурали.
-   Значения — Федя, задание Ф1 (12.12): строгий стиль сайта.
-   - Один основной цвет — синий. Остальное — серые.
+   Значения — Федя, задание Ф1 (12.12), стиль «Небо»:
+   - Фон страницы светло-голубой, карточки белые, главный цвет — синий.
+   - Жёлтый — только солнце и украшения (--c-accent), текстом жёлтым не пишем.
    - Зелёный — только «готово», красный — только ошибка и «денег не хватает».
-   - Жёлтого нет: --c-accent равен синему, «внимание» — серая плашка со значком.
+   - «Внимание» — серая плашка со значком и словом, без цвета.
    - Текст на своём фоне — контраст не меньше 4.5. Это проверяет tests/theme.test.js.
    Сначала телефон; от 768 px заголовки крупнее (блок @media внизу).
    В компонентах — только var(--…): своих цветов и «случайных» размеров нет. */
@@ -30,14 +31,14 @@
   --fs-num: 1.75rem;       --lh-num: 2.25rem;       /* 28/36, 700 — «остаётся» в таблице денег */
 
   /* Цвета: синий + серые. В скобках — контраст с фоном, на котором цвет стоит. */
-  --c-bg: #ffffff;            /* фон страницы; текст на синей кнопке */
-  --c-surface: #f3f4f6;       /* карточки и плашки */
+  --c-bg: #eef3fd;            /* фон страницы — светло-голубой */
+  --c-surface: #ffffff;       /* карточки; текст на синей кнопке */
   --c-text: #111827;          /* основной текст (17.7 на белом) */
-  --c-text-2: #4b5563;        /* подписи и источники (7.6 на белом) */
-  --c-primary: #1f55e0;       /* кнопка, ссылка, выбранное, фокус (6.1 с белым) */
+  --c-text-2: #4b5563;        /* подписи и источники (6.8 на фоне, 7.6 на белом) */
+  --c-primary: #1f55e0;       /* кнопка, ссылка, выбранное, фокус (6.1 с белым, 5.5 на фоне) */
   --c-primary-press: #1846c2; /* кнопка при наведении и нажатии */
-  --c-selected-bg: #e9effd;   /* фон выбранной плитки и плашки «информация» */
-  --c-accent: #1f55e0;        /* отдельного акцента нет — равен основному */
+  --c-selected-bg: #e1e9fc;   /* фон выбранной плитки и плашки «информация» */
+  --c-accent: #ffd84d;        /* жёлтое солнце: только рисунки, не текст */
   --c-ok: #146c2e;            /* только «готово» (5.8 на своём фоне) */
   --c-ok-bg: #e8f5ec;
   --c-warn-text: #111827;     /* «внимание» — без цвета: серая плашка, значок и слово */
@@ -45,7 +46,7 @@
   --c-error: #b3261e;         /* только ошибка и «не хватает» (5.7 на своём фоне) */
   --c-error-bg: #fdecea;
   --c-border-input: #6b7280;  /* рамка поля, плитки ответа, переключателя языка */
-  --c-divider: #e5e7eb;       /* линии */
+  --c-divider: #dfe5f0;       /* линии */
   /* Неактивное состояние — два токена: текст и фон. Неактивность объясняем текстом, а не бледностью. */
   --c-disabled-text: #4b5563;
   --c-disabled-bg: #e5e7eb;
@@ -53,8 +54,8 @@
   /* Отступы — шкала по 4 px */
   --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px;  --sp-4: 16px;  --sp-5: 24px;  --sp-6: 32px;
 
-  /* Скругления: 8 — кнопки и поля, 12 — плашки и карточки */
-  --r-sm: 8px;  --r-md: 12px;  --r-pill: 999px;
+  /* Скругления: 8 — поля и метки, 20 — плашки и карточки, круглые — кнопки */
+  --r-sm: 8px;  --r-md: 20px;  --r-pill: 999px;
 
   /* Нажимаемая зона — не меньше 48×48 */
   --tap: 48px;
@@ -85,7 +86,7 @@ h3{font-size:20px;margin:28px 0 12px}
 p{margin:0 0 12px}
 code{font:16px/1.4 ui-monospace,Consolas,monospace;color:var(--c-text-2);overflow-wrap:anywhere}
 .lead{color:var(--c-text-2);max-width:64ch;margin-bottom:20px}
-.alt{background:var(--c-surface)}
+.alt{background:var(--c-bg)}
 
 /* Шапка */
 .top{background:var(--c-primary);color:#fff}
@@ -102,13 +103,13 @@ nav .scroll::-webkit-scrollbar{display:none}
 .seg{font:inherit;font-size:16px;min-height:48px;padding:8px 16px;border-radius:var(--r-pill);border:2px solid var(--c-border-input);background:#fff;color:var(--c-text);cursor:pointer}
 .seg[aria-pressed=true]{background:var(--c-primary);border-color:var(--c-primary);color:#fff}
 .seg:focus-visible,.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--c-primary);outline-offset:2px}
-.stage{background:var(--c-surface);border-radius:20px;padding:clamp(12px,2vw,24px);display:flex;justify-content:center}
+.stage{background:var(--c-bg);border-radius:20px;padding:clamp(12px,2vw,24px);display:flex;justify-content:center}
 .screen{background:#fff;border:1px solid var(--c-divider);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--c-divider)}
 .screen iframe{display:block;border:0;transform-origin:0 0;background:#fff}
 .dnote{font-size:16px;color:var(--c-text-2);margin:12px 0 0}
 
 /* Кнопки */
-/* Кнопка: только переменные из theme.css. Высота = 12 + 28 + 12 + рамка 2+2 = 56 px. */
+/* Кнопка: только переменные из theme.css. Высота = 12 + 28 + 12 + рамка 2+2 = 56 px. Круглые края — стиль «Небо». */
 .btn {
   display: flex;
   align-items: center;
@@ -117,7 +118,7 @@ nav .scroll::-webkit-scrollbar{display:none}
   min-height: var(--tap);
   padding: var(--sp-3) var(--sp-4);
   border: 2px solid transparent;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   font-family: var(--font);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -130,11 +131,11 @@ nav .scroll::-webkit-scrollbar{display:none}
 /* Значок внутри кнопки — отступ до текста */
 .btn svg { flex: none; margin-right: var(--sp-2); }
 
-.btn-primary { background: var(--c-primary); color: var(--c-bg); }
+.btn-primary { background: var(--c-primary); color: var(--c-surface); }
 .btn-primary:hover,
-.btn-primary:active { background: var(--c-primary-press); color: var(--c-bg); }
+.btn-primary:active { background: var(--c-primary-press); color: var(--c-surface); }
 
-.btn-secondary { background: var(--c-bg); color: var(--c-primary); border-color: var(--c-primary); }
+.btn-secondary { background: var(--c-surface); color: var(--c-primary); border-color: var(--c-primary); }
 .btn-secondary:hover,
 .btn-secondary:active { background: var(--c-selected-bg); color: var(--c-primary-press); border-color: var(--c-primary-press); }
 
@@ -260,7 +261,7 @@ footer{font-size:16px;color:var(--c-text-2);border-top:1px solid var(--c-divider
 
 <header class="top band"><div class="wrap">
   <h1>Жерлес — как выглядит сайт</h1>
-  <p>Кнопки, цвета и размеры текста — те, что стоят в theme.css. Один синий и серые, системный шрифт, текст от 16 px.</p>
+  <p>Кнопки, цвета и размеры текста — те, что стоят в theme.css. Стиль «Небо»: голубой фон, белые карточки, синие кнопки и жёлтое солнце. Шрифт системный, текст от 16 px.</p>
 </div></header>
 
 <nav aria-label="Разделы"><div class="scroll">
@@ -297,7 +298,7 @@ footer{font-size:16px;color:var(--c-text-2);border-top:1px solid var(--c-divider
       </div>
       <ul class="facts">
         <li><b>56 px</b>высота, нужно не меньше 48</li>
-        <li><b>8 px</b>скругление углов</li>
+        <li><b>круглые</b>края кнопки</li>
         <li><b>18 px</b>текст, жирный, обычными буквами</li>
         <li><b>6.1</b>контраст белого на синем, нужно 4.5</li>
       </ul>
@@ -307,9 +308,9 @@ footer{font-size:16px;color:var(--c-text-2);border-top:1px solid var(--c-divider
 
 <section class="band" id="colors"><div class="wrap">
   <h2>Цвета</h2>
-  <p class="lead">Синий — только для того, что можно нажать или что выбрано. Зелёный — только «готово», красный — только ошибка. Жёлтого нет.</p>
-  <h3>Главный цвет — синий</h3><div class="sws"><div class="sw"><div class="chip" style="background:#1f55e0"><span class="aa" style="background:#ffffff;color:#1f55e0">Aa <small>6.1</small></span></div><b>Синий</b><span>кнопки, ссылки, выбранное, рамка фокуса</span><code>#1f55e0</code><code class="tk">--c-primary</code></div><div class="sw"><div class="chip" style="background:#1846c2"><span class="aa" style="background:#ffffff;color:#1846c2">Aa <small>7.8</small></span></div><b>Синий нажатый</b><span>кнопка при наведении и нажатии</span><code>#1846c2</code><code class="tk">--c-primary-press</code></div><div class="sw"><div class="chip lt" style="background:#e9effd"></div><b>Светло-синий</b><span>выбранная плитка, плашка «информация»</span><code>#e9effd</code><code class="tk">--c-selected-bg</code></div></div><h3>Текст и фон</h3><div class="sws"><div class="sw"><div class="chip" style="background:#111827"><span class="aa" style="background:#ffffff;color:#111827">Aa <small>17.7</small></span></div><b>Текст</b><span>весь основной текст</span><code>#111827</code><code class="tk">--c-text</code></div><div class="sw"><div class="chip" style="background:#4b5563"><span class="aa" style="background:#ffffff;color:#4b5563">Aa <small>7.6</small></span></div><b>Подписи</b><span>подписи, источники, пояснения</span><code>#4b5563</code><code class="tk">--c-text-2</code></div><div class="sw"><div class="chip lt" style="background:#ffffff"></div><b>Фон</b><span>фон страницы, текст на синей кнопке</span><code>#ffffff</code><code class="tk">--c-bg</code></div><div class="sw"><div class="chip lt" style="background:#f3f4f6"></div><b>Карточка</b><span>карточки и серая плашка</span><code>#f3f4f6</code><code class="tk">--c-surface</code></div><div class="sw"><div class="chip" style="background:#6b7280"></div><b>Рамка</b><span>рамки полей и плиток ответа</span><code>#6b7280</code><code class="tk">--c-border-input</code></div><div class="sw"><div class="chip lt" style="background:#e5e7eb"></div><b>Линия</b><span>тонкие линии между строками</span><code>#e5e7eb</code><code class="tk">--c-divider</code></div></div><h3>Сообщения</h3><div class="sws"><div class="sw"><div class="chip" style="background:#146c2e"><span class="aa" style="background:#e8f5ec;color:#146c2e">Aa <small>5.8</small></span></div><b>Зелёный</b><span>только «готово»</span><code>#146c2e</code><code class="tk">--c-ok</code></div><div class="sw"><div class="chip lt" style="background:#e8f5ec"></div><b>Фон «готово»</b><span>плашка «готово»</span><code>#e8f5ec</code><code class="tk">--c-ok-bg</code></div><div class="sw"><div class="chip" style="background:#b3261e"><span class="aa" style="background:#fdecea;color:#b3261e">Aa <small>5.7</small></span></div><b>Красный</b><span>только ошибка и «не хватает»</span><code>#b3261e</code><code class="tk">--c-error</code></div><div class="sw"><div class="chip lt" style="background:#fdecea"></div><b>Фон ошибки</b><span>плашка «ошибка»</span><code>#fdecea</code><code class="tk">--c-error-bg</code></div><div class="sw"><div class="chip" style="background:#111827"><span class="aa" style="background:#f3f4f6;color:#111827">Aa <small>16.1</small></span></div><b>Внимание — текст</b><span>без жёлтого: значок и слово</span><code>#111827</code><code class="tk">--c-warn-text</code></div><div class="sw"><div class="chip lt" style="background:#f3f4f6"></div><b>Внимание — фон</b><span>серая плашка</span><code>#f3f4f6</code><code class="tk">--c-warn-bg</code></div></div><h3>Неактивное</h3><div class="sws"><div class="sw"><div class="chip" style="background:#4b5563"><span class="aa" style="background:#e5e7eb;color:#4b5563">Aa <small>6.1</small></span></div><b>Текст неактивной</b><span>серый текст на сером</span><code>#4b5563</code><code class="tk">--c-disabled-text</code></div><div class="sw"><div class="chip lt" style="background:#e5e7eb"></div><b>Фон неактивной</b><span>неактивная кнопка</span><code>#e5e7eb</code><code class="tk">--c-disabled-bg</code></div></div>
-  <p class="cnote">«Aa» и число — как читается этот цвет текста на своём фоне. Нужно 4.5 и больше: все цвета проходят. Отдельного акцента нет: --c-accent равен синему.</p>
+  <p class="lead">Синий — только для того, что можно нажать или что выбрано. Зелёный — только «готово», красный — только ошибка. Жёлтый — только солнце, им не пишут текст.</p>
+  <h3>Главный цвет — синий</h3><div class="sws"><div class="sw"><div class="chip" style="background:#1f55e0"><span class="aa" style="background:#eef3fd;color:#1f55e0">Aa <small>5.5</small></span></div><b>Синий</b><span>кнопки, ссылки, выбранное, рамка фокуса</span><code>#1f55e0</code><code class="tk">--c-primary</code></div><div class="sw"><div class="chip" style="background:#1846c2"><span class="aa" style="background:#eef3fd;color:#1846c2">Aa <small>7.0</small></span></div><b>Синий нажатый</b><span>кнопка при наведении и нажатии</span><code>#1846c2</code><code class="tk">--c-primary-press</code></div><div class="sw"><div class="chip lt" style="background:#e1e9fc"></div><b>Светло-синий</b><span>выбранная плитка, плашка «информация»</span><code>#e1e9fc</code><code class="tk">--c-selected-bg</code></div><div class="sw"><div class="chip lt" style="background:#ffd84d"></div><b>Жёлтое солнце</b><span>логотип и рисунки, не текст</span><code>#ffd84d</code><code class="tk">--c-accent</code></div></div><h3>Текст и фон</h3><div class="sws"><div class="sw"><div class="chip" style="background:#111827"><span class="aa" style="background:#ffffff;color:#111827">Aa <small>17.7</small></span></div><b>Текст</b><span>весь основной текст</span><code>#111827</code><code class="tk">--c-text</code></div><div class="sw"><div class="chip" style="background:#4b5563"><span class="aa" style="background:#eef3fd;color:#4b5563">Aa <small>6.8</small></span></div><b>Подписи</b><span>подписи, источники, пояснения</span><code>#4b5563</code><code class="tk">--c-text-2</code></div><div class="sw"><div class="chip lt" style="background:#eef3fd"></div><b>Фон</b><span>фон страницы, голубой</span><code>#eef3fd</code><code class="tk">--c-bg</code></div><div class="sw"><div class="chip lt" style="background:#ffffff"></div><b>Карточка</b><span>карточки, текст на синей кнопке</span><code>#ffffff</code><code class="tk">--c-surface</code></div><div class="sw"><div class="chip" style="background:#6b7280"></div><b>Рамка</b><span>рамки полей и плиток ответа</span><code>#6b7280</code><code class="tk">--c-border-input</code></div><div class="sw"><div class="chip lt" style="background:#dfe5f0"></div><b>Линия</b><span>тонкие линии между строками</span><code>#dfe5f0</code><code class="tk">--c-divider</code></div></div><h3>Сообщения</h3><div class="sws"><div class="sw"><div class="chip" style="background:#146c2e"><span class="aa" style="background:#e8f5ec;color:#146c2e">Aa <small>5.8</small></span></div><b>Зелёный</b><span>только «готово»</span><code>#146c2e</code><code class="tk">--c-ok</code></div><div class="sw"><div class="chip lt" style="background:#e8f5ec"></div><b>Фон «готово»</b><span>плашка «готово»</span><code>#e8f5ec</code><code class="tk">--c-ok-bg</code></div><div class="sw"><div class="chip" style="background:#b3261e"><span class="aa" style="background:#fdecea;color:#b3261e">Aa <small>5.7</small></span></div><b>Красный</b><span>только ошибка и «не хватает»</span><code>#b3261e</code><code class="tk">--c-error</code></div><div class="sw"><div class="chip lt" style="background:#fdecea"></div><b>Фон ошибки</b><span>плашка «ошибка»</span><code>#fdecea</code><code class="tk">--c-error-bg</code></div><div class="sw"><div class="chip" style="background:#111827"><span class="aa" style="background:#f3f4f6;color:#111827">Aa <small>16.1</small></span></div><b>Внимание — текст</b><span>без жёлтого: значок и слово</span><code>#111827</code><code class="tk">--c-warn-text</code></div><div class="sw"><div class="chip lt" style="background:#f3f4f6"></div><b>Внимание — фон</b><span>серая плашка</span><code>#f3f4f6</code><code class="tk">--c-warn-bg</code></div></div><h3>Неактивное</h3><div class="sws"><div class="sw"><div class="chip" style="background:#4b5563"><span class="aa" style="background:#e5e7eb;color:#4b5563">Aa <small>6.1</small></span></div><b>Текст неактивной</b><span>серый текст на сером</span><code>#4b5563</code><code class="tk">--c-disabled-text</code></div><div class="sw"><div class="chip lt" style="background:#e5e7eb"></div><b>Фон неактивной</b><span>неактивная кнопка</span><code>#e5e7eb</code><code class="tk">--c-disabled-bg</code></div></div>
+  <p class="cnote">«Aa» и число — как читается этот цвет текста на своём фоне. Нужно 4.5 и больше: все цвета проходят. Жёлтый --c-accent — только для рисунков, поэтому числа у него нет.</p>
 </div></section>
 
 <section class="band alt" id="type"><div class="wrap">
@@ -324,13 +325,13 @@ footer{font-size:16px;color:var(--c-text-2);border-top:1px solid var(--c-divider
 
 <section class="band" id="space"><div class="wrap">
   <h2>Отступы и скругления</h2>
-  <p class="lead">Отступы — шаги по 4 px. Скругления — 8 у кнопок и полей, 12 у карточек и плашек.</p>
+  <p class="lead">Отступы — шаги по 4 px. Скругления — 8 у полей и меток, 20 у карточек и плашек, кнопки круглые.</p>
   <div class="sps"><div class="sp"><i style="width:4px;height:4px"></i><b>4 px</b><code>--sp-1</code></div><div class="sp"><i style="width:8px;height:8px"></i><b>8 px</b><code>--sp-2</code></div><div class="sp"><i style="width:12px;height:12px"></i><b>12 px</b><code>--sp-3</code></div><div class="sp"><i style="width:16px;height:16px"></i><b>16 px</b><code>--sp-4</code></div><div class="sp"><i style="width:24px;height:24px"></i><b>24 px</b><code>--sp-5</code></div><div class="sp"><i style="width:32px;height:32px"></i><b>32 px</b><code>--sp-6</code></div></div>
   <h3>Формы</h3>
   <div class="shapes">
-    <div class="shape"><i style="border-radius:var(--r-sm)"></i><b>8 px</b><code>--r-sm · кнопки, поля</code></div>
-    <div class="shape"><i style="border-radius:var(--r-md)"></i><b>12 px</b><code>--r-md · карточки, плашки</code></div>
-    <div class="shape"><i style="border-radius:var(--r-pill)"></i><b>круглые</b><code>--r-pill · метки</code></div>
+    <div class="shape"><i style="border-radius:var(--r-sm)"></i><b>8 px</b><code>--r-sm · поля, метки</code></div>
+    <div class="shape"><i style="border-radius:var(--r-md)"></i><b>20 px</b><code>--r-md · карточки, плашки</code></div>
+    <div class="shape"><i style="border-radius:var(--r-pill)"></i><b>круглые</b><code>--r-pill · кнопки</code></div>
     <div class="shape"><i class="tap" style="border-radius:var(--r-sm)"></i><b>48 × 48</b><code>--tap · меньше нажимать нельзя</code></div>
   </div>
 </div></section>
