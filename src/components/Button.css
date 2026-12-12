@@ -1,0 +1,40 @@
+/* Кнопка: только переменные из theme.css. Высота = 12 + 28 + 12 + рамка 2+2 = 56 px. */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--sp-3) var(--sp-4);
+  border: 2px solid transparent;
+  border-radius: var(--r-sm);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Значок внутри кнопки — отступ до текста */
+.btn svg { flex: none; margin-right: var(--sp-2); }
+
+.btn-primary { background: var(--c-primary); color: var(--c-bg); }
+.btn-primary:hover,
+.btn-primary:active { background: var(--c-primary-press); color: var(--c-bg); }
+
+.btn-secondary { background: var(--c-bg); color: var(--c-primary); border-color: var(--c-primary); }
+.btn-secondary:hover,
+.btn-secondary:active { background: var(--c-selected-bg); color: var(--c-primary-press); border-color: var(--c-primary-press); }
+
+/* Неактивная — серая. Рядом на экране всегда пишем текстом, почему она неактивна. */
+.btn:disabled {
+  background: var(--c-disabled-bg);
+  color: var(--c-disabled-text);
+  border-color: var(--c-disabled-bg);
+  cursor: not-allowed;
+}
+
+/* Две кнопки подряд — небольшой отступ между ними */
+.btn + .btn { margin-top: var(--sp-3); }

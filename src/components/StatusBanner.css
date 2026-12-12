@@ -1,0 +1,34 @@
+/* Плашка-сообщение: сплошной светлый фон, без рамки и тени. Только переменные из theme.css. */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--c-selected-bg);
+  color: var(--c-text);
+}
+
+/* Значок высотой в строку текста — стоит ровно напротив первой строки */
+.banner-icon {
+  flex: none;
+  height: var(--lh-body);
+  margin-right: var(--sp-3);
+  color: var(--c-primary);
+}
+
+.banner-text { min-width: 0; }
+.banner-title { display: block; }
+
+/* Кнопки внутри плашки (например, «Да, стереть») — с отступом сверху */
+.banner-text .btn { margin-top: var(--sp-3); }
+
+.banner-ok { background: var(--c-ok-bg); }
+.banner-ok .banner-icon,
+.banner-ok .banner-title { color: var(--c-ok); }
+
+.banner-warn { background: var(--c-warn-bg); color: var(--c-warn-text); }
+.banner-warn .banner-icon { color: var(--c-warn-text); }
+
+.banner-error { background: var(--c-error-bg); }
+.banner-error .banner-icon,
+.banner-error .banner-title { color: var(--c-error); }

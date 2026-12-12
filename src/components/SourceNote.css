@@ -1,0 +1,19 @@
+/* Подпись «откуда цифра»: мелкий серый текст. Только переменные из theme.css. */
+.src {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--c-text-2);
+}
+
+.src a { color: var(--c-text-2); }
+
+/* Метка «ТЕСТ»: серая рамка, а не цвет — тестовые цифры видны сразу */
+.tag {
+  display: inline-block;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--c-text-2);
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
