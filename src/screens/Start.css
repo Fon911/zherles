@@ -1,0 +1,45 @@
+/* Э1 Старт. Только переменные из theme.css. */
+.start .banner { margin-bottom: var(--sp-4); }
+
+.start-lead {
+  margin: 0 0 var(--sp-5);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+/* Три пункта: номер в синем круге, текст рядом */
+.start-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: point;
+}
+.start-points li {
+  counter-increment: point;
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  margin-bottom: var(--sp-3);
+}
+.start-points li::before {
+  content: counter(point);
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  background: var(--c-selected-bg);
+  color: var(--c-primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.start-safe {
+  margin: var(--sp-5) 0 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-divider);
+  color: var(--c-text-2);
+}
+/* Ссылка — с запасом по высоте, чтобы легко попасть пальцем */
+.start-safe a { display: inline-flex; align-items: center; min-height: var(--tap); }

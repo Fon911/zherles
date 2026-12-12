@@ -1,0 +1,20 @@
+/* Э7 Данные и безопасность. Только переменные из theme.css. */
+.safety p { margin: 0 0 var(--sp-3); }
+
+.safety-list {
+  margin: 0 0 var(--sp-3);
+  padding-left: var(--sp-5);
+}
+.safety-list li { margin-bottom: var(--sp-2); }
+
+/* Кнопка под текстом — с отступом; ссылка-источник под кнопкой */
+.safety .btn { margin-top: var(--sp-3); }
+.safety .src a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* Последняя строка — спокойная серая плашка */
+.safety-leave {
+  margin-top: var(--sp-6);
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
