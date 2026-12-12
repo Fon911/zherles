@@ -1,6 +1,10 @@
 /* Э1 Старт. Только переменные из theme.css. */
 .start .banner { margin-bottom: var(--sp-4); }
 
+/* Солнце-логотип рядом с названием, синим цветом сайта */
+.start-title { display: flex; align-items: center; gap: var(--sp-3); }
+.start-title .sun { flex: none; color: var(--c-primary); }
+
 .start-lead {
   margin: 0 0 var(--sp-5);
   font-size: var(--fs-lead);

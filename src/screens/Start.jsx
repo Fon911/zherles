@@ -6,6 +6,7 @@ import { getSchool } from '../school.js'
 import { t } from '../components/i18nStub.js' // заглушка — заменить на t() Нурали
 import Button from '../components/Button.jsx'
 import StatusBanner from '../components/StatusBanner.jsx'
+import Sun from '../components/Sun.jsx'
 import './Start.css'
 
 const POINTS = ['start.p1', 'start.p2', 'start.p3']
@@ -19,7 +20,7 @@ export default function Start() {
         <StatusBanner type="error" title={t('start.badLink')}>{t('start.badLinkText')}</StatusBanner>
       )}
 
-      <h1>{t('start.title')}</h1>
+      <h1 className="start-title"><Sun /> {t('start.title')}</h1>
       <p className="start-lead">{t('start.lead')}</p>
       <Button href="#/q">{t('start.go')}</Button>
 
