@@ -129,8 +129,13 @@
 .mbar-fare { background: var(--c-text-2); }
 .mbar-left { background: var(--c-primary); }
 /* Светлые оттенки — смесь токена с белым, новых цветов нет */
-.mbar-maybe { background: color-mix(in srgb, var(--c-primary) 35%, var(--c-surface)); }
-.mbar-risk { background: color-mix(in srgb, var(--c-error) 40%, var(--c-surface)); }
+/* Старые браузеры (Chrome до 2023) не знают color-mix — им тот же цвет, но полупрозрачный */
+.mbar-maybe { background: var(--c-primary); opacity: .35; }
+.mbar-risk { background: var(--c-error); opacity: .4; }
+@supports (background: color-mix(in srgb, red 50%, white)) {
+  .mbar-maybe { background: color-mix(in srgb, var(--c-primary) 35%, var(--c-surface)); opacity: 1; }
+  .mbar-risk { background: color-mix(in srgb, var(--c-error) 40%, var(--c-surface)); opacity: 1; }
+}
 .mbar-short { background: var(--c-error); }
 
 /* Цветная точка у строки = её кусок на полоске; так строки сами служат легендой.
