@@ -19,7 +19,10 @@
 
 /* Солнце-логотип рядом с названием — жёлтое на синей шапке (4.4 — для рисунка хватает 3) */
 .start-title { display: flex; align-items: center; gap: var(--sp-3); }
-.start-title .sun { flex: none; color: var(--c-accent); }
+.start-title .sun { flex: none; color: var(--c-accent); animation: sun-rise .9s cubic-bezier(.33, 1, .68, 1) both; }
+/* Солнце один раз «встаёт», когда открываешь сайт: поднимается и поворачивается лучами.
+   «Уменьшить движение» в телефоне — без анимации (base.css). */
+@keyframes sun-rise { from { opacity: 0; transform: translateY(8px) rotate(-45deg); } }
 
 .start-lead {
   margin: 0 0 var(--sp-5);
