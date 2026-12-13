@@ -49,10 +49,10 @@ public class MoneyCalculator {
 
     /** Зарплата годится, если она есть, не отрицательная и «от» не больше «до». Иначе — «нет данных». */
     static Salary validSalary(Salary salary) {
-        if (salary == null || salary.min() < 0 || salary.min() > salary.max()) {
-            return null;
+        if (salary != null && salary.min() >= 0 && salary.min() <= salary.max()){
+            return salary;
         }
-        return salary;
+        return null;
     }
 
     /** Город с самой большой серединой «остаётся». Сравниваем, только если городов с данными хотя бы два. */
