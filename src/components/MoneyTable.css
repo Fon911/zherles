@@ -133,15 +133,17 @@
 .mbar-risk { background: color-mix(in srgb, var(--c-error) 40%, var(--c-surface)); }
 .mbar-short { background: var(--c-error); }
 
-/* Цветная точка перед строкой = её кусок на полоске; так строки сами служат легендой */
+/* Цветная точка у строки = её кусок на полоске; так строки сами служат легендой.
+   Точка висит в отступе карточки слева от текста и не отнимает ширину: суммы не переносятся на 360 px. */
+.mdot { position: relative; }
 .mdot::before {
   content: '';
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: var(--sp-2);
-  border-radius: 3px;
-  vertical-align: 1px;
+  position: absolute;
+  left: calc(-1 * var(--sp-3));
+  top: calc(var(--lh-body) / 2 - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
 }
 .mdot-rent::before { background: var(--c-border-input); }
 .mdot-fare::before { background: var(--c-text-2); }
