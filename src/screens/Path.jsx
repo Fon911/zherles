@@ -8,6 +8,7 @@ import { t, pick } from '../components/i18nStub.js' // заглушка — за
 import Button from '../components/Button.jsx'
 import SourceNote from '../components/SourceNote.jsx'
 import MoneyTable from '../components/MoneyTable.jsx'
+import { meetings } from '../logic/meeting.js'
 import './Path.css'
 
 // «2026-10-28» → «28.10.2026»
@@ -35,6 +36,9 @@ export default function Path({ params }) {
   }
 
   const { employers } = path
+  const available = meetings()
+  const host = available.find(({ person }) => person.pathId === path.id)?.person
+  const other = available[0]?.person
 
   return (
     <main className="path">
@@ -72,7 +76,22 @@ export default function Path({ params }) {
 
       <MoneyTable pathId={path.id} />
 
-      {/* Часть 2 (Issue №14): «Взрослые, с которыми можно поговорить» и «первый шаг» — после созвона в 21:00 */}
+      <h2>{t('join.talk')}</h2>
+      {host ? (
+        <>
+          <p>{t('join.intro')}</p>
+          <Button href={'#/join/' + host.id}>{t('join.cta')}</Button>
+        </>
+      ) : (
+        <>
+          <p>{t('join.none')}</p>
+          {other && (
+            <Button variant="secondary" href={'#/path/' + other.pathId}>
+              {t('join.other', { role: pick(other.role) })}
+            </Button>
+          )}
+        </>
+      )}
     </main>
   )
 }

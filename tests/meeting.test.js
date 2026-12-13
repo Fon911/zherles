@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest'
+import { getSchool } from '../src/school.js'
+import { formatSlot, makeCode, meetings, requestUrl } from '../src/logic/meeting.js'
+import questions from '../src/data/questions.json'
+import config from '../src/data/config.json'
+
+const demo = getSchool('')
+const options = meetings(demo)
+const draft = { code: 'ABC23456', slotId: 'demo-a1-s1', grade: '9', ids: ['q1', 'q3'] }
+
+describe('Встречи своей школы', () => {
+  it('в демо доступны два времени электромонтёра', () => {
+    expect(options.map(({ slot }) => slot.id)).toEqual(['demo-a1-s1', 'demo-a1-s2'])
+    expect(meetings(getSchool('?s=krg-pilot'))).toEqual([])
+  })
+  it('скрывает неактивных, реальные профили, чужие и прошедшие встречи', () => {
+    const { slot, person } = options[0]
+    const host = { ...person, slots: [slot, { ...slot, school: 'other' }, { ...slot, start: config.demoNow }] }
+    expect(meetings(demo, [host, { ...host, active: false }, { ...host, test: false }])).toEqual([{ person: host, slot }])
+  })
+  it('показывает время Караганды в обоих языках', () => {
+    expect(formatSlot(options[0].slot, 'ru')).toContain('14:30')
+    expect(formatSlot(options[0].slot, 'kk')).toContain('желтоқсан')
+  })
+})
+
+describe('Э5 — ссылка Кости', () => {
+  it('передаёт только код, слот, класс и выбранные ID в нужных полях', () => {
+    const url = new URL(requestUrl(draft, options))
+    expect(url.origin + url.pathname).toBe('https://docs.google.com/forms/d/e/1FAIpQLSeOq9U_bRTPR9EVTd6X6-7strY4ZkJptrloOAGd05K7cU81hA/viewform')
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      usp: 'pp_url', 'entry.1704110397': draft.code, 'entry.815722195': 'demo-a1-s1',
+      'entry.1614031914': '9', 'entry.1376131992': 'q1,q3',
+    })
+    expect(config.requestFormFields.qOwn).toBe('entry.2101809663')
+    expect(config.complaintFormUrl).toContain('1FAIpQLScFT3h4DoqA2RvKsaKdcROBTGvyFDWCzjxgA3haW4NG28ocVA')
+  })
+  it('использует шесть готовых вопросов и все три класса', () => {
+    const ids = questions.map(q => q.id)
+    expect(ids).toEqual(['q1','q2','q3','q4','q5','q6'])
+    for (const grade of ['8', '9', '10']) {
+      const url = requestUrl({ ...draft, grade, ids, code: makeCode() }, options)
+      expect(new URL(url).searchParams.get(config.requestFormFields.q)).toBe(ids.join(','))
+    }
+  })
+  it.each([{ ids: [] }, { ids: ['q1','q1'] }, { ids: ['q2','@test'] }, { grade: '11' },
+    { slotId: 'other' }, { code: 'invalid' }])('отклоняет ошибочный ввод %j', change => {
+    expect(requestUrl({ ...draft, ...change }, options)).toBeNull()
+  })
+})

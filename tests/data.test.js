@@ -48,7 +48,7 @@ function walk(node, visit, path = '') {
 function findAll(node, visit) {
   const found = []
   walk(node, (key, value, path) => {
-    if (visit(key, value)) found.push(path)
+    if (visit(key, value, path)) found.push(path)
   })
   return found
 }
@@ -71,8 +71,10 @@ describe('данные о людях: имён, телефонов, почты �
         'requestFormUrl', 'appsScriptUrl', 'complaintFormUrl', 'baselineFormUrl', 'checkedAt']
       const email = /[^\s@]+@[^\s@]+\.[^\s@]+/
       const phone = /\+?\d[\d\s\-()]{8,}\d/
-      const bad = findAll(data, (key, value) => {
+      const bad = findAll(data, (key, value, path) => {
         if (skip.includes(key) || typeof value !== 'string') return false
+        // Цифры в точных ID полей Google Forms — служебные, не телефоны.
+        if (file === 'config' && path.startsWith('.requestFormFields.') && /^entry\.\d+$/.test(value)) return false
         const digits = (value.match(phone)?.[0] ?? '').replace(/\D/g, '')
         return email.test(value) || digits.length >= 10
       })
