@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Ф1: как выглядят кнопки, цвета и размеры — страница для команды и жюри.
-     Значения скопированы из src/styles/theme.css и компонентов на 12.12.2026 (стиль «Небо»).
+     Значения скопированы из src/styles/theme.css и компонентов на 13.12.2026 (стиль «Небо» + полировка).
      Поменялись цвета или размеры — пересобрать страницу (Федя). На сам сайт не влияет. -->
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Жерлес — пример страницы</title>
@@ -71,6 +71,11 @@
   }
 }
 
+/* Типографика всего сайта (Ф1, 13.12) — это не токены: тест theme.test.js проверяет только блоки :root.
+   Заголовки чуть плотнее, как на современных сайтах; переносы — без одного «висячего» слова в строке. */
+h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+
 /* Общие правила страницы. Только токены из theme.css. */
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -124,7 +129,10 @@ a { color: var(--c-primary); }
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  /* Отклик на нажатие: цвет меняется плавно, кнопка чуть «утапливается». «Уменьшить движение» — без плавности (base.css) */
+  transition: background-color .15s, color .15s, border-color .15s, transform .15s;
 }
+.btn:active:not(:disabled) { transform: scale(.98); }
 
 /* Значок внутри кнопки — отступ до текста */
 .btn svg { flex: none; margin-right: var(--sp-2); }
