@@ -9,7 +9,7 @@ import java.util.List;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.api.Test;
-
+import org.junit.jupiter.params.provider.ValueSource;
 class ContactFilterTest {
 
     private final ContactFilter filter = new ContactFilter();
@@ -107,13 +107,33 @@ class ContactFilterTest {
     // Ислам: когда Костя пришлёт свои 15+ фраз, добавляй их сюда строками "фраза, вид".
     @ParameterizedTest
     @CsvSource(delimiter = '|', value = {
-            "напиши мне на почту test.user@gmail.com | email",
-            "мой ватсап 87011234567                  | phone",
-            "заходи на zherles.kz                    | link",
+            "Позвоните мне: +7 000 000-00-00              | phone",
+            "Мой телефон: 8 000 000-00-00                 | phone",
+            "Связаться можно по +7 (000) 000-00-00        | phone",
+            "Моя почта: test@example.com                  | email",
+            "Напишите на student@example.org              | email",
+            "Контакт: zherles.test@example.net            | email",
+            "Мой ник: @example_user                       | nick",
+            "Ищи меня как @test_student_01                | nick",
+            "Никнейм — @zherles_demo                      | nick",
+            "Моя страница: https://example.com/profile    | link",
+            "Подробности: http://example.org              | link",
+            "Запись здесь: https://example.net/join       | link",
     })
     void kostyaPhrases(String text, String expectedKind) {
         var result = filter.sanitize(text);
         assertFalse(result.ok());
-        assertTrue(result.found().contains(expectedKind), () -> "нашлось: " + result.found());
+        assertEquals(List.of(expectedKind), result.found());
+    }
+
+    // Фразы Кости, где ничего не должно найтись
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "Мне интересна профессия врача",
+            "Встреча о работе была полезна",
+            "Хочу узнать больше о профессии программиста",
+    })
+    void kostyaCleanPhrases(String text) {
+        assertTrue(filter.sanitize(text).ok());
     }
 }
