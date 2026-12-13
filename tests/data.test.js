@@ -6,11 +6,8 @@
 // здесь обязано стоять true, иначе С-4 не принят.
 const KK_REQUIRED = true
 
-// FORMS_REQUIRED: пока Google-формы не созданы, ссылки в config.json пустые и проверка выключена.
-// Никита (владелец config.json) ставит true в PR, после которого заполнены все три ссылки
-// и id полей формы «Заявки». На финальной приёмке здесь обязано стоять true:
-// иначе пустая ссылка «Сообщить о проблеме» уйдёт в сдачу, и CI этого не заметит.
-const FORMS_REQUIRED = false
+// Все три ссылки и поля заявки заполнены. Проверяем их при каждом запуске.
+const FORMS_REQUIRED = true
 
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
@@ -99,6 +96,7 @@ describe('config.json', () => {
   it.runIf(FORMS_REQUIRED)('ссылки на три формы — https://, id полей формы «Заявки» — вида entry.…', () => {
     const urls = ['requestFormUrl', 'complaintFormUrl', 'baselineFormUrl']
     expect(urls.filter((key) => !String(config[key]).startsWith('https://'))).toEqual([])
+    expect(new Set(urls.map(key => config[key])).size).toBe(3)
     const fields = Object.entries(config.requestFormFields)
     expect(fields.filter(([, value]) => !String(value).startsWith('entry.')).map(([key]) => key)).toEqual([])
   })
