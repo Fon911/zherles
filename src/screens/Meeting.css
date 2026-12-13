@@ -70,7 +70,13 @@
   border-color: var(--c-primary);
   background: var(--c-selected-bg);
 }
-.meeting label:focus-within { outline-offset: var(--sp-1); }
+.meeting .meeting-code {
+  font-size: var(--fs-num);
+  line-height: var(--lh-num);
+  color: var(--c-primary-press);
+  margin-bottom: var(--sp-4);
+}
+.meeting-send .banner { margin-bottom: var(--sp-4); }
 .meeting-questions + p { margin-top: var(--sp-2); }
 .meeting-send { margin-top: var(--sp-3); }
 .meeting-send p strong { font-size: var(--fs-body); margin-bottom: var(--sp-1); }

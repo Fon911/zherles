@@ -19,8 +19,8 @@ describe('Встречи своей школы', () => {
     expect(meetings(demo, [host, { ...host, active: false }, { ...host, test: false }])).toEqual([{ person: host, slot }])
   })
   it('показывает время Караганды в обоих языках', () => {
-    expect(formatSlot(options[0].slot, 'ru')).toContain('14:30')
-    expect(formatSlot(options[0].slot, 'kk')).toContain('желтоқсан')
+    expect(formatSlot(options[0].slot, 'ru')).toBe('чт, 17 декабря · 14:30')
+    expect(formatSlot(options[0].slot, 'kk')).toBe('бс, 17 желтоқсан · 14:30')
   })
 })
 

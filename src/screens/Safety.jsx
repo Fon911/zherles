@@ -6,6 +6,7 @@ import { useState } from 'react'
 import config from '../data/config.json'
 import { eraseMyData } from '../logic/eraseMyData.js'
 import { clearTemporaryAnswers } from '../logic/answers.js'
+import { clearTemporaryApplication } from '../logic/application.js'
 import { t } from '../components/i18nStub.js' // заглушка — заменить на t() Нурали
 import Button from '../components/Button.jsx'
 import StatusBanner from '../components/StatusBanner.jsx'
@@ -24,6 +25,7 @@ export default function Safety() {
   function confirmErase() {
     eraseMyData()
     clearTemporaryAnswers() // Удаляем и выбор, сделанный с заблокированным хранилищем.
+    clearTemporaryApplication()
     setErase('done')
   }
 

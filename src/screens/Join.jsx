@@ -6,17 +6,23 @@ import { Icon } from '../components/ChoiceIcon.jsx'
 import { t, pick, useLang } from '../i18n/index.js'
 import questions from '../data/questions.json'
 import { formatSlot, grades, makeCode, meetings, requestUrl } from '../logic/meeting.js'
+import { readApplication, saveApplication } from '../logic/application.js'
+import { go } from '../router.js'
 import './Meeting.css'
 
 export default function Join({ params }) {
   const options = meetings().filter(item => item.person.id === params.adultId)
   const person = options[0]?.person
+  const saved = readApplication()
+  const previous = options.some(item => item.slot.id === saved?.slotId) ? saved : null
   return (
     <Screen title={t('join.short')} back={person ? '#/path/' + person.pathId : '#/paths'}>
       <main className="meeting">
         <h1>{t('join.heading')}</h1>
-        {person ? (
-          <Booking key={person.id} person={person} options={options} />
+        {saved?.sent ? (
+          <Button href="#/my">{t('my.title')}</Button>
+        ) : person ? (
+          <Booking key={person.id} person={person} options={options} previous={previous} />
         ) : (
           <>
             <p>{t('join.none')}</p>
@@ -28,13 +34,12 @@ export default function Join({ params }) {
   )
 }
 
-function Booking({ person, options }) {
+function Booking({ person, options, previous }) {
   const language = useLang()
-  const [code] = useState(makeCode) // Один код на весь выбор, включая смену языка.
-  const [slotId, setSlot] = useState('')
-  const [grade, setGrade] = useState('')
-  const [ids, setIds] = useState([])
-  const [opened, setOpened] = useState(false)
+  const [code] = useState(() => previous?.code ?? makeCode())
+  const [slotId, setSlot] = useState(previous?.slotId ?? '')
+  const [grade, setGrade] = useState(previous?.grade ?? '')
+  const [ids, setIds] = useState(previous?.ids ?? [])
   const choice = { code, slotId, grade, ids }
   const url = requestUrl(choice, options)
   const selected = options.find(item => item.slot.id === slotId)
@@ -42,6 +47,11 @@ function Booking({ person, options }) {
 
   function toggle(id) {
     setIds(current => current.includes(id) ? current.filter(q => q !== id) : [...current, id])
+  }
+
+  function openForm() {
+    saveApplication(choice) // В этой вкладке остаётся код. Google открывается в соседней.
+    go('/my')
   }
 
   return (
@@ -100,8 +110,8 @@ function Booking({ person, options }) {
             <p><strong>{t('join.code')} · {code}</strong>{formatSlot(selected.slot, language)}</p>
             <p>{t('join.next')}</p>
             <a className="btn btn-primary" href={url} target="_blank" rel="noopener noreferrer"
-              onClick={() => setOpened(true)}>
-              {t(opened ? 'join.reopen' : 'join.send')}
+              onClick={openForm}>
+              {t('join.send')}
             </a>
           </>
         ) : (

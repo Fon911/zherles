@@ -1,6 +1,8 @@
 import adults from '../data/adults.json'
 import questions from '../data/questions.json'
 import config from '../data/config.json'
+import ru from '../i18n/ru.json'
+import kk from '../i18n/kk.json'
 import { getSchool } from '../school.js'
 
 export const grades = ['8', '9', '10']
@@ -17,10 +19,12 @@ export function meetings(school = getSchool(), people = adults) {
 
 // Дата и время в файле уже указаны по Караганде. Часовой пояс телефона их не меняет.
 export function formatSlot(slot, language) {
-  const day = new Intl.DateTimeFormat(language === 'kk' ? 'kk-KZ' : 'ru-RU', {
-    day: 'numeric', month: 'long', weekday: 'short', timeZone: 'UTC',
-  }).format(new Date(slot.date))
-  return day + ' · ' + slot.time
+  // На части телефонов Intl для kk отдаёт английские дни и номера месяцев.
+  const words = language === 'kk' ? kk : ru
+  const date = new Date(slot.date)
+  const weekday = words['date.wd.' + date.getUTCDay()]
+  const month = words['date.m.' + (date.getUTCMonth() + 1)]
+  return weekday + ', ' + date.getUTCDate() + ' ' + month + ' · ' + slot.time
 }
 
 // Случайный идентификатор заявки никак не связан с именем или телефоном.
