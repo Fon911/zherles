@@ -22,9 +22,22 @@
   padding: var(--sp-4);
   border-radius: var(--r-md);
   background: var(--c-surface);
+  transition: box-shadow .3s;
+}
+/* Лучший город — синяя рамка внутри карточки (внутри — чтобы карточка не прыгала) */
+.city-best { box-shadow: inset 0 0 0 2px var(--c-primary); }
+
+/* Шапка карточки: город и метка; на узком экране метка спокойно переносится под название */
+.city-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-2);
+  margin-bottom: var(--sp-2);
 }
 .city h3 {
-  margin: 0 0 var(--sp-2);
+  margin: 0;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
   font-weight: 600;
@@ -45,12 +58,14 @@
 
 .mleft { margin-top: var(--sp-3); }
 .mleft span { display: block; color: var(--c-text-2); }
+/* «Остаётся» — синим, как синий кусок полоски (7.8 на белом). Цифры одной ширины — не дрожат, пока бегут */
 .mleft b {
   display: block;
   font-size: var(--fs-num);
   line-height: var(--lh-num);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  color: var(--c-primary-press);
 }
 .mleft .mnodata { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--c-text-2); }
 
@@ -72,3 +87,62 @@
   line-height: var(--lh-caption);
   color: var(--c-text-2);
 }
+
+/* ===== «Живые деньги» (13.12): метка лучшего города, полоска, цветные точки-легенда ===== */
+
+/* Метка «★ Больше всего остаётся»: белый текст на синем (6.1), жёлтая звезда — рисунок (4.4).
+   Появляется с лёгким «щелчком», когда лидер меняется. */
+.mbest {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--c-primary);
+  color: var(--c-surface);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 600;
+  animation: mbest-in .35s cubic-bezier(.33, 1, .68, 1);
+}
+.mbest b { color: var(--c-accent); font-weight: 400; }
+@keyframes mbest-in { from { opacity: 0; transform: scale(.8); } }
+
+/* Полоска «куда уходит зарплата». Все города — в одном масштабе, ширина = доля от самой большой суммы.
+   Куски двигаются плавно (0.6 с), «уменьшить движение» — без плавности (base.css). */
+.mbar {
+  position: relative;
+  height: 16px;
+  margin: var(--sp-4) 0 0;
+  border-radius: var(--r-pill);
+  background: var(--c-bg);
+  overflow: hidden;
+}
+.mbar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transition: left .6s cubic-bezier(.33, 1, .68, 1), width .6s cubic-bezier(.33, 1, .68, 1);
+}
+.mbar i + i { box-shadow: inset 2px 0 0 var(--c-surface); } /* тонкий белый шов между кусками */
+.mbar-rent { background: var(--c-border-input); }
+.mbar-fare { background: var(--c-text-2); }
+.mbar-left { background: var(--c-primary); }
+/* Светлые оттенки — смесь токена с белым, новых цветов нет */
+.mbar-maybe { background: color-mix(in srgb, var(--c-primary) 35%, var(--c-surface)); }
+.mbar-risk { background: color-mix(in srgb, var(--c-error) 40%, var(--c-surface)); }
+.mbar-short { background: var(--c-error); }
+
+/* Цветная точка перед строкой = её кусок на полоске; так строки сами служат легендой */
+.mdot::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--sp-2);
+  border-radius: 3px;
+  vertical-align: 1px;
+}
+.mdot-rent::before { background: var(--c-border-input); }
+.mdot-fare::before { background: var(--c-text-2); }
+.mdot-left::before { background: var(--c-primary); }
