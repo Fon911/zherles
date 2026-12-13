@@ -15,7 +15,10 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  /* Отклик на нажатие: цвет меняется плавно, кнопка чуть «утапливается». «Уменьшить движение» — без плавности (base.css) */
+  transition: background-color .15s, color .15s, border-color .15s, transform .15s;
 }
+.btn:active:not(:disabled) { transform: scale(.98); }
 
 /* Значок внутри кнопки — отступ до текста */
 .btn svg { flex: none; margin-right: var(--sp-2); }
