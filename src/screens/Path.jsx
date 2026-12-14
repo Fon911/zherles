@@ -3,6 +3,7 @@
 // Блоки сверху вниз: название → где учиться → кто берёт на работу → деньги на старте
 // → поговорить со взрослым (запись) → первый шаг (часть 2, 14.12).
 // Шапка с «‹ Назад» и подвал — от Нурали (её Screen), здесь только содержимое.
+import { useRef } from 'react'
 import paths from '../data/paths.json'
 import adults from '../data/adults.json'
 import interviews from '../data/interviews.json'
@@ -57,7 +58,7 @@ function Interview({ story }) {
 
 // «Поговорить со взрослым» — главное действие сайта: от экрана профессии к записи.
 // Имени и телефона взрослого нет и в данных: только роль, стаж, путь и время встреч.
-function Talk({ adult }) {
+function Talk({ adult, slots, schedule }) {
   if (!adult) {
     return (
       <section className="talk" aria-labelledby="talk-title">
@@ -66,8 +67,6 @@ function Talk({ adult }) {
       </section>
     )
   }
-  // Та же школа и то же время, что на Э5. Не обещаем недоступную запись.
-  const slots = meetings().filter(item => item.person.id === adult.id).slice(0, 2)
   const langs = adult.langs.map((code) => t(`path.lang.${code}`)).join(', ')
 
   return (
@@ -86,7 +85,7 @@ function Talk({ adult }) {
 
         {slots.length > 0 ? (
           <>
-            <h4>{t('path.nextTitle')}</h4>
+            <h4 ref={schedule} tabIndex={-1}>{t('path.nextTitle')}</h4>
             <ul className="adult-slots">
               {slots.map(({ slot }) => (
                 <li key={slot.id}>
@@ -122,6 +121,7 @@ function Door({ door }) {
 }
 
 export default function Path({ params }) {
+  const schedule = useRef(null)
   const path = paths.find((p) => p.id === params.id)
 
   // Неизвестный id в адресе — понятный текст и дорога обратно, а не белый экран
@@ -136,10 +136,24 @@ export default function Path({ params }) {
   }
 
   const { employers } = path
+  // У интервью нет записи. Для остальных берём те же встречи, что и на Э5.
+  const adult = interviews[path.id] ? null : adultFor(adults, path.id)
+  const slots = adult ? meetings().filter(item => item.person.id === adult.id).slice(0, 2) : []
+
+  function showSchedule() {
+    // Переходим внутри страницы без изменения маршрута после #.
+    schedule.current.focus({ preventScroll: true })
+    schedule.current.scrollIntoView({ block: 'center' })
+  }
 
   return (
     <main className="path">
       <h1>{pick(path.name)}</h1>
+      {slots.length > 0 && (
+        <Button variant="secondary" onClick={showSchedule}>
+          {t('path.toSchedule')} <span aria-hidden="true">↓</span>
+        </Button>
+      )}
 
       <h2>{t('path.studyTitle')}</h2>
       {path.study.length === 0 && <p>{t('path.noStudy')}</p>}
@@ -176,7 +190,7 @@ export default function Path({ params }) {
       <div className="path-next">
         {interviews[path.id]
           ? <Interview story={interviews[path.id]} />
-          : <Talk adult={adultFor(adults, path.id)} />}
+          : <Talk adult={adult} slots={slots} schedule={schedule} />}
         {path.door && <Door door={path.door} />}
       </div>
     </main>

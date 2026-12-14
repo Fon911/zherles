@@ -22,6 +22,7 @@
 .path-list a { display: inline-flex; align-items: center; min-height: var(--tap); }
 
 .path .btn { margin-top: var(--sp-4); }
+.path > .btn { gap: var(--sp-2); }
 
 /* ── Часть 2: «Поговорить со взрослым» и «Первый шаг» (Ф4, 14.12) ── */
 .path-next {
