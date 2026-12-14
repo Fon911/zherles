@@ -6,8 +6,14 @@
   "tripsPerMonth": 44,
   "deductionsPct": 0,
   "appsScriptUrl": "",
-  "requestFormUrl": "",
-  "requestFormFields": { "code": "", "slot": "", "grade": "", "q": "", "qOwn": "" },
+  "requestFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeOq9U_bRTPR9EVTd6X6-7strY4ZkJptrloOAGd05K7cU81hA/viewform",
+  "requestFormFields": {
+    "code": "entry.1704110397",
+    "slot": "entry.815722195",
+    "grade": "entry.1614031914",
+    "q": "entry.1376131992",
+    "qOwn": "entry.2101809663"
+  },
   "demoNow": "2026-12-15T10:00:00+05:00",
   "schools": [
     { "id": "demo", "mode": "local", "name": { "ru": "Школа 000 (демо)", "kk": "000 мектебі (демо)" } },
@@ -15,5 +21,5 @@
   ],
   "holidays": [["2026-12-28", "2027-01-10"]],
   "complaintFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLScFT3h4DoqA2RvKsaKdcROBTGvyFDWCzjxgA3haW4NG28ocVA/viewform",
-  "baselineFormUrl": ""
+  "baselineFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd0VbduKKzKUUnvHqwyn21ATSpIt_0LJ_V4FtPUkXolzA0GIg/viewform"
 }

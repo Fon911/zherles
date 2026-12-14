@@ -120,10 +120,15 @@
 .quiz .banner {
   margin-top: var(--sp-2);
 }
-.choice {
+.choice,
+.choice input {
   scroll-margin-bottom: calc(3 * var(--tap));
 }
-@media (max-height: 32rem) {
+/* Пока выбор не сделан, серая кнопка не должна закрывать варианты. */
+.quiz-actions:has(button:disabled) {
+  position: static;
+}
+@media (max-height: 44rem), (max-width: 22rem) {
   .quiz-actions {
     position: static;
   }

@@ -4,12 +4,14 @@ import SourceNote from '../components/SourceNote.jsx'
 import StatusBanner from '../components/StatusBanner.jsx'
 import { Icon } from '../components/ChoiceIcon.jsx'
 import { t, useLang, pick } from '../i18n/index.js'
+import { isSampleSalary, salarySource } from '../i18n/salary.js'
 import { readAnswers, isComplete } from '../logic/answers.js'
 import { pickPaths, pathsWithSlots } from '../logic/pickPaths.js'
 import { formatRange } from '../logic/formatMoney.js'
 import { getSchool } from '../school.js'
 import paths from '../data/paths.json'
 import adults from '../data/adults.json'
+import interviews from '../data/interviews.json'
 import config from '../data/config.json'
 import './Paths.css'
 
@@ -23,22 +25,29 @@ const symbols = {
 }
 
 function Salary({ path }) {
+  // Наблюдение из интервью показываем только с источником, отдельно от демо-расчётов.
+  const story = interviews[path.id]
+  if (story) {
+    return (
+      <div className="result-pay">
+        <span>{t('path.interviewPay')}</span>
+        <strong>{formatRange(story.estimate)}</strong>
+        <SourceNote tag={t('path.interviewTag')}>{story.date.split('-').reverse().join('.')}</SourceNote>
+      </div>
+    )
+  }
   const salary = path.salary?.krg // На карточке показываем только Караганду.
   if (!Number.isFinite(salary?.min) || !Number.isFinite(salary?.max) || salary.min > salary.max) {
     return <SourceNote>{t('paths.noSalary')}</SourceNote>
   }
-  const test = path.test || salary.test
-  const date = salary.date?.split('-').reverse().join('.')
   return (
     <div className="result-pay">
       <span>{t('paths.salary')}</span>
       <strong>{formatRange(salary)}</strong>
-      {test ? (
+      {isSampleSalary(salary) ? (
         <SourceNote tag={t('src.test')}>{t('src.notReal')}</SourceNote>
       ) : (
-        <SourceNote>
-          {[salary.source || t('paths.noSource'), date].filter(Boolean).join(', ')}
-        </SourceNote>
+        <SourceNote>{salarySource(salary)}</SourceNote>
       )}
     </div>
   )

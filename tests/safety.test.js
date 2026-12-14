@@ -26,6 +26,17 @@ describe('eraseMyData: стереть мои данные', () => {
     expect(eraseMyData(fakeStorage({ a: '1' }))).toBe(0)
   })
 
+  it('отличает пустое хранилище от отказа в удалении', () => {
+    let failed = false
+    const onError = () => { failed = true }
+    eraseMyData(fakeStorage({}), onError)
+    expect(failed).toBe(false)
+    const locked = fakeStorage({ 'zh.answers': '{}' })
+    locked.removeItem = () => { throw new Error('SecurityError') }
+    eraseMyData(locked, onError)
+    expect(failed).toBe(true)
+  })
+
   it('нет localStorage или он запрещён — 0, а не падение', () => {
     expect(eraseMyData(null)).toBe(0)
     const broken = { get length() { throw new Error('SecurityError') } }

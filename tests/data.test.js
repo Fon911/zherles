@@ -6,11 +6,8 @@
 // здесь обязано стоять true, иначе С-4 не принят.
 const KK_REQUIRED = true
 
-// FORMS_REQUIRED: пока Google-формы не созданы, ссылки в config.json пустые и проверка выключена.
-// Никита (владелец config.json) ставит true в PR, после которого заполнены все три ссылки
-// и id полей формы «Заявки». На финальной приёмке здесь обязано стоять true:
-// иначе пустая ссылка «Сообщить о проблеме» уйдёт в сдачу, и CI этого не заметит.
-const FORMS_REQUIRED = false
+// Все три ссылки и поля заявки заполнены. Проверяем их при каждом запуске.
+const FORMS_REQUIRED = true
 
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
@@ -21,12 +18,13 @@ const config = load('data/config.json')
 const paths = load('data/paths.json')
 const cities = load('data/cities.json')
 const adults = load('data/adults.json')
+const interviews = load('data/interviews.json')
 const questions = load('data/questions.json')
 const codes = load('data/codes.json')
 const ru = load('i18n/ru.json')
 const kk = load('i18n/kk.json')
 
-const files = { config, paths, cities, adults, questions, codes }
+const files = { config, paths, cities, adults, interviews, questions, codes }
 
 // Обходит весь JSON и зовёт visit(ключ, значение, путь) для каждого поля.
 function walk(node, visit, path = '') {
@@ -48,7 +46,7 @@ function walk(node, visit, path = '') {
 function findAll(node, visit) {
   const found = []
   walk(node, (key, value, path) => {
-    if (visit(key, value)) found.push(path)
+    if (visit(key, value, path)) found.push(path)
   })
   return found
 }
@@ -71,8 +69,10 @@ describe('данные о людях: имён, телефонов, почты �
         'requestFormUrl', 'appsScriptUrl', 'complaintFormUrl', 'baselineFormUrl', 'checkedAt']
       const email = /[^\s@]+@[^\s@]+\.[^\s@]+/
       const phone = /\+?\d[\d\s\-()]{8,}\d/
-      const bad = findAll(data, (key, value) => {
+      const bad = findAll(data, (key, value, path) => {
         if (skip.includes(key) || typeof value !== 'string') return false
+        // Цифры в точных ID полей Google Forms — служебные, не телефоны.
+        if (file === 'config' && path.startsWith('.requestFormFields.') && /^entry\.\d+$/.test(value)) return false
         const digits = (value.match(phone)?.[0] ?? '').replace(/\D/g, '')
         return email.test(value) || digits.length >= 10
       })
@@ -97,6 +97,7 @@ describe('config.json', () => {
   it.runIf(FORMS_REQUIRED)('ссылки на три формы — https://, id полей формы «Заявки» — вида entry.…', () => {
     const urls = ['requestFormUrl', 'complaintFormUrl', 'baselineFormUrl']
     expect(urls.filter((key) => !String(config[key]).startsWith('https://'))).toEqual([])
+    expect(new Set(urls.map(key => config[key])).size).toBe(3)
     const fields = Object.entries(config.requestFormFields)
     expect(fields.filter(([, value]) => !String(value).startsWith('entry.')).map(([key]) => key)).toEqual([])
   })
@@ -261,6 +262,21 @@ describe('казахский (включается флагом KK_REQUIRED)', (
 
   it.runIf(KK_REQUIRED)('у каждого ключа ru.json есть непустой перевод в kk.json', () => {
     expect(Object.keys(ru).filter((key) => typeof kk[key] !== 'string' || kk[key].trim() === '')).toEqual([])
+  })
+
+  it('в обоих словарях есть десять пунктов анкеты SUS', () => {
+    const keys = Array.from({ length: 10 }, (_, i) => 'sus.' + (i + 1))
+    for (const dict of [ru, kk]) {
+      expect(keys.filter(key => !dict[key]?.trim())).toEqual([])
+    }
+  })
+
+  it('при переводе сохраняются ключи и все подставляемые значения', () => {
+    const fields = text => (text.match(/\{\w+\}/g) ?? []).sort()
+    expect(Object.keys(kk).sort()).toEqual(Object.keys(ru).sort())
+    for (const key of Object.keys(ru)) {
+      expect(fields(kk[key]), key).toEqual(fields(ru[key]))
+    }
   })
 
   it('нигде нет слова TODO — пустой перевод пишется пустой строкой', () => {

@@ -6,6 +6,7 @@ import { useState } from 'react'
 import config from '../data/config.json'
 import { eraseMyData } from '../logic/eraseMyData.js'
 import { clearTemporaryAnswers } from '../logic/answers.js'
+import { clearTemporaryApplication } from '../logic/application.js'
 import { t } from '../components/i18nStub.js' // заглушка — заменить на t() Нурали
 import Button from '../components/Button.jsx'
 import StatusBanner from '../components/StatusBanner.jsx'
@@ -18,13 +19,15 @@ const MEET = ['safety.meet1', 'safety.meet2', 'safety.meet3']
 const SOURCE_111 = 'https://www.gov.kz/situations/677/1457?lang=ru'
 
 export default function Safety() {
-  // Шаг стирания: 'idle' — кнопка, 'ask' — «Точно стереть?», 'done' — «Готово»
+  // Показываем «Готово» только после успешного доступа к хранилищу.
   const [erase, setErase] = useState('idle')
 
   function confirmErase() {
-    eraseMyData()
+    let failed = false
+    eraseMyData(undefined, () => { failed = true })
     clearTemporaryAnswers() // Удаляем и выбор, сделанный с заблокированным хранилищем.
-    setErase('done')
+    clearTemporaryApplication()
+    setErase(failed ? 'failed' : 'done')
   }
 
   return (
@@ -68,7 +71,8 @@ export default function Safety() {
       )}
 
       <h2>{t('safety.eraseTitle')}</h2>
-      {erase === 'idle' && (
+      {erase === 'failed' && <StatusBanner type="error">{t('safety.eraseFailed')}</StatusBanner>}
+      {(erase === 'idle' || erase === 'failed') && (
         <>
           <p>{t('safety.eraseText')}</p>
           <Button variant="secondary" onClick={() => setErase('ask')}>{t('safety.erase')}</Button>
