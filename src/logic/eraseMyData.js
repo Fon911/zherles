@@ -3,7 +3,7 @@
 // Чужие ключи (других сайтов на том же адресе) не трогаем.
 // storage передаём параметром — так функцию можно проверить в тесте без браузера.
 // Возвращает, сколько ключей удалено. localStorage запрещён или его нет — 0, без падения.
-export function eraseMyData(storage) {
+export function eraseMyData(storage, onError) {
   try {
     if (storage === undefined) storage = globalThis.localStorage // Доступ сам может вызвать исключение.
     if (!storage) return 0
@@ -16,6 +16,8 @@ export function eraseMyData(storage) {
     for (const key of mine) storage.removeItem(key)
     return mine.length
   } catch {
+    // Ноль также возвращается при пустом хранилище. Об ошибке сообщаем отдельно.
+    onError?.()
     return 0
   }
 }

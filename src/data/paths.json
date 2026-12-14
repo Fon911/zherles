@@ -109,12 +109,12 @@
     },
     "salary": {
       "krg": {
-        "test": true,
-        "min": 170000,
-        "max": 220000,
-        "n": null,
-        "source": "ТЕСТ",
-        "date": null
+        "test": false,
+        "min": 150000,
+        "max": 150000,
+        "n": 1,
+        "source": "enbek.kz, Караганда, вакансии просмотрены вручную",
+        "date": "2026-12-14"
       },
       "ast": null,
       "ala": null
@@ -170,12 +170,12 @@
     },
     "salary": {
       "krg": {
-        "test": true,
-        "min": 250000,
-        "max": 400000,
-        "n": null,
-        "source": "ТЕСТ",
-        "date": null
+        "test": false,
+        "min": 130000,
+        "max": 150000,
+        "n": 1,
+        "source": "enbek.kz, Караганда, вакансии просмотрены вручную",
+        "date": "2026-12-14"
       },
       "ast": null,
       "ala": null
@@ -230,12 +230,12 @@
     },
     "salary": {
       "krg": {
-        "test": true,
-        "min": 190000,
-        "max": 260000,
-        "n": null,
-        "source": "ТЕСТ",
-        "date": null
+        "test": false,
+        "min": 150000,
+        "max": 150000,
+        "n": 1,
+        "source": "enbek.kz, Караганда, вакансии просмотрены вручную",
+        "date": "2026-12-14"
       },
       "ast": null,
       "ala": null
@@ -291,12 +291,12 @@
     },
     "salary": {
       "krg": {
-        "test": true,
-        "min": 220000,
-        "max": 300000,
-        "n": null,
-        "source": "ТЕСТ",
-        "date": null
+        "test": false,
+        "min": 270000,
+        "max": 380000,
+        "n": 1,
+        "source": "enbek.kz, Караганда, вакансии просмотрены вручную",
+        "date": "2026-12-14"
       },
       "ast": null,
       "ala": null

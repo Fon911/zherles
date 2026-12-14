@@ -3,6 +3,7 @@
 // её было видно без прокрутки. Пункты «что тут будет» — уже под ней.
 // Шапка с переключателем языка и подвал — от Нурали (её Screen), здесь только содержимое.
 import { getSchool } from '../school.js'
+import { readApplication } from '../logic/application.js'
 import { t } from '../components/i18nStub.js' // заглушка — заменить на t() Нурали
 import Button from '../components/Button.jsx'
 import StatusBanner from '../components/StatusBanner.jsx'
@@ -27,6 +28,7 @@ export default function Start() {
         <Button href="#/q">{t('start.go')}</Button>
       </div>
 
+      {readApplication() && <Button variant="secondary" href="#/my">{t('my.title')}</Button>}
       <h2>{t('start.whatTitle')}</h2>
       <ol className="start-points">
         {POINTS.map((key) => <li key={key}>{t(key)}</li>)}

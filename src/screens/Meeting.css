@@ -1,0 +1,87 @@
+/* Э5 и Э6 пользуются теми же размерами, цветами и кнопками, что и опрос. */
+.meeting p {
+  margin: 0 0 var(--sp-3);
+  color: var(--c-text-2);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+.meeting strong, .meeting span { display: block; }
+.meeting strong { color: var(--c-text); }
+.meeting-intro, .meeting-send {
+  background: var(--c-surface);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+}
+.meeting-intro {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  background: var(--c-selected-bg);
+}
+.meeting-intro .choice-icon { color: var(--c-primary); margin-top: var(--sp-1); }
+.meeting-intro small {
+  display: inline-block;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  margin-top: var(--sp-2);
+  background: var(--c-surface);
+  color: var(--c-text-2);
+  border-radius: var(--r-pill);
+  padding: 0 var(--sp-3);
+}
+.meeting fieldset {
+  padding: 0;
+  margin: var(--sp-5) 0 0;
+  border: 0;
+  min-width: 0;
+}
+.meeting legend {
+  padding: 0;
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  font-weight: 700;
+}
+.meeting-times, .meeting-grades, .meeting-questions {
+  display: grid;
+  gap: var(--sp-2);
+}
+.meeting-grades { grid-template-columns: repeat(3, 1fr); }
+.meeting-grades label { justify-content: center; font-weight: 600; }
+.meeting label {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  background: var(--c-surface);
+  padding: var(--sp-3);
+  border: 2px solid transparent;
+  border-radius: var(--r-md);
+  min-height: var(--tap);
+  cursor: pointer;
+}
+.meeting input {
+  flex: none;
+  width: var(--fs-lead);
+  height: var(--fs-lead);
+  margin: 0;
+  accent-color: var(--c-primary);
+}
+.meeting label.selected {
+  border-color: var(--c-primary);
+  background: var(--c-selected-bg);
+}
+.meeting .meeting-code {
+  font-size: var(--fs-num);
+  line-height: var(--lh-num);
+  color: var(--c-primary-press);
+  margin-bottom: var(--sp-4);
+}
+.meeting-send .banner { margin-bottom: var(--sp-4); }
+.meeting-questions + p { margin-top: var(--sp-2); }
+.meeting-send { margin-top: var(--sp-3); }
+.meeting-send p strong { font-size: var(--fs-body); margin-bottom: var(--sp-1); }
+@media (min-width: 768px) {
+  .meeting-times, .meeting-questions {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+}

@@ -1,5 +1,6 @@
 /* Э1 Старт. Только переменные из theme.css. */
 .start .banner { margin-bottom: var(--sp-4); }
+.start-hero + .btn { margin-top: var(--sp-4); }
 
 /* Синяя шапка во всю ширину колонки: выходит за отступы #root и скруглена снизу */
 .start-hero {
