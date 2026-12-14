@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import Path from '../src/screens/Path.jsx'
+import Paths from '../src/screens/Paths.jsx'
+import { getLang, setLang } from '../src/i18n/index.js'
 import { getSchool } from '../src/school.js'
 import { formatSlot, makeCode, meetings, requestUrl } from '../src/logic/meeting.js'
 import questions from '../src/data/questions.json'
@@ -24,6 +26,44 @@ describe('Переход из карточки профессии на Э5', () 
   it('скрывает запись без встреч или активного специалиста', () => {
     expect(card('nurse')).not.toContain('#/join/')
     expect(card('programmer')).not.toContain('#/join/')
+  })
+
+  it.each([
+    ['nurse', '6 лет в профессии', '120 000 – 160 000 ₸', 'После практики устроилась на работу'],
+    ['welder', '8 лет в профессии', '200 000 – 220 000 ₸', 'Нашёл работу через знакомых'],
+  ])('показывает только анонимное интервью без записи для %s', (id, years, estimate, lastStep) => {
+    const html = card(id).replaceAll('\u00a0', ' ')
+    expect(html).toContain(years)
+    expect(html).toContain(lastStep)
+    expect(html).toContain(estimate)
+    expect(html).toContain('Личная оценка из интервью от 12.12.2026')
+    expect(html).toContain('Записи на встречу нет')
+    expect(html).not.toContain('#/join/')
+    expect(html).not.toContain('училась в Астане')
+    expect(meetings().some(({ person }) => person.pathId === id)).toBe(false)
+  })
+
+  it('объясняет источник оценки в подборке и в обеих историях на казахском', () => {
+    const before = getLang()
+    vi.stubGlobal('window', { location: { hash: '#/paths' } })
+    vi.stubGlobal('localStorage', { getItem: () => null, setItem: vi.fn() })
+    try {
+      setLang('kk')
+      const results = renderToStaticMarkup(createElement(Paths))
+      expect(results).toContain('Сұхбат')
+      expect(results).toContain('12.12.2026')
+      expect(results).toContain('Маманның бағалауынша, бастапқы жалақы')
+      expect(card('nurse')).toContain('Тәжірибеден кейін жұмысқа орналасты')
+      expect(card('welder')).toContain('Таныстары арқылы жұмыс тапты')
+      for (const id of ['nurse', 'welder']) {
+        expect(card(id)).toContain('12.12.2026 күнгі сұхбаттағы бір адамның пікірі')
+        expect(card(id)).toContain('Кездесуге жазылу мүмкін емес')
+        expect(card(id)).not.toContain('#/join/')
+      }
+    } finally {
+      setLang(before)
+      vi.unstubAllGlobals()
+    }
   })
 
   it('не предлагает демо-встречи другой школе', () => {

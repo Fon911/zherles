@@ -18,12 +18,13 @@ const config = load('data/config.json')
 const paths = load('data/paths.json')
 const cities = load('data/cities.json')
 const adults = load('data/adults.json')
+const interviews = load('data/interviews.json')
 const questions = load('data/questions.json')
 const codes = load('data/codes.json')
 const ru = load('i18n/ru.json')
 const kk = load('i18n/kk.json')
 
-const files = { config, paths, cities, adults, questions, codes }
+const files = { config, paths, cities, adults, interviews, questions, codes }
 
 // Обходит весь JSON и зовёт visit(ключ, значение, путь) для каждого поля.
 function walk(node, visit, path = '') {

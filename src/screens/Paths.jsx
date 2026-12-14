@@ -10,6 +10,7 @@ import { formatRange } from '../logic/formatMoney.js'
 import { getSchool } from '../school.js'
 import paths from '../data/paths.json'
 import adults from '../data/adults.json'
+import interviews from '../data/interviews.json'
 import config from '../data/config.json'
 import './Paths.css'
 
@@ -23,6 +24,17 @@ const symbols = {
 }
 
 function Salary({ path }) {
+  // Наблюдение из интервью показываем только с источником, отдельно от демо-расчётов.
+  const story = interviews[path.id]
+  if (story) {
+    return (
+      <div className="result-pay">
+        <span>{t('path.interviewPay')}</span>
+        <strong>{formatRange(story.estimate)}</strong>
+        <SourceNote tag={t('path.interviewTag')}>{story.date.split('-').reverse().join('.')}</SourceNote>
+      </div>
+    )
+  }
   const salary = path.salary?.krg // На карточке показываем только Караганду.
   if (!Number.isFinite(salary?.min) || !Number.isFinite(salary?.max) || salary.min > salary.max) {
     return <SourceNote>{t('paths.noSalary')}</SourceNote>

@@ -5,6 +5,8 @@
 // Шапка с «‹ Назад» и подвал — от Нурали (её Screen), здесь только содержимое.
 import paths from '../data/paths.json'
 import adults from '../data/adults.json'
+import interviews from '../data/interviews.json'
+import { formatRange } from '../logic/formatMoney.js'
 import { adultFor, routeSteps, yearsKey, slotDate } from '../logic/adults.js'
 import { meetings } from '../logic/meeting.js'
 import { t, pick } from '../i18n/index.js'
@@ -21,6 +23,36 @@ function Checked({ item, testText }) {
   if (item.test) return <SourceNote tag={t('src.test')}>{testText}</SourceNote>
   if (item.checkedAt) return <SourceNote>{t('path.checked', { date: dmy(item.checkedAt) })}</SourceNote>
   return null
+}
+
+function CareerRoute({ route }) {
+  return (
+    <>
+      <h4>{t('path.routeTitle')}</h4>
+      <ol className="adult-route">
+        {routeSteps(pick(route)).map((step, i) => <li key={i}>{step}</li>)}
+      </ol>
+    </>
+  )
+}
+
+// Разрешение на анонимную карточку не даёт права записывать к человеку на встречу.
+// Оценка из интервью остаётся здесь и не участвует в расчётах MoneyTable.
+function Interview({ story }) {
+  return (
+    <section className="talk" aria-labelledby="interview-title">
+      <h2 id="interview-title">{t('path.interviewTitle')}</h2>
+      <article className="adult">
+        <h3>{pick(story.role)}</h3>
+        <p className="adult-meta">{t(yearsKey(story.years), { n: story.years })}</p>
+        <CareerRoute route={story.route} />
+        <h4>{t('path.interviewPay')}</h4>
+        <strong>{formatRange(story.estimate)}</strong>
+        <SourceNote>{t('path.interviewSource', { date: dmy(story.date) })}</SourceNote>
+        <p className="adult-group">{t('path.interviewOnly')}</p>
+      </article>
+    </section>
+  )
 }
 
 // «Поговорить со взрослым» — главное действие сайта: от экрана профессии к записи.
@@ -49,10 +81,7 @@ function Talk({ adult }) {
           {t(yearsKey(adult.years), { n: adult.years })} · {pick(adult.employerType)}
         </p>
 
-        <h4>{t('path.routeTitle')}</h4>
-        <ol className="adult-route">
-          {routeSteps(pick(adult.route)).map((step, i) => <li key={i}>{step}</li>)}
-        </ol>
+        <CareerRoute route={adult.route} />
         <p className="adult-meta">{t('path.langs', { langs })}</p>
 
         {slots.length > 0 ? (
@@ -145,7 +174,9 @@ export default function Path({ params }) {
       <MoneyTable pathId={path.id} />
 
       <div className="path-next">
-        <Talk adult={adultFor(adults, path.id)} />
+        {interviews[path.id]
+          ? <Interview story={interviews[path.id]} />
+          : <Talk adult={adultFor(adults, path.id)} />}
         {path.door && <Door door={path.door} />}
       </div>
     </main>
