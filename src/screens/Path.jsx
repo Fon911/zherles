@@ -1,14 +1,15 @@
 // Э4. Путь — #/path/:id  (Ф4, Issue №14, часть 1). Владелец: Федя.
 // id профессии приходит из адреса, данные — из src/data/paths.json.
-// Блоки сверху вниз: название → где учиться → кто берёт на работу → деньги на старте.
-// Часть 2 (взрослые, с которыми можно поговорить, и «первый шаг») — после созвона в 21:00.
+// Блоки сверху вниз: название → где учиться → кто берёт на работу → деньги на старте
+// → поговорить со взрослым (запись) → первый шаг (часть 2, 14.12).
 // Шапка с «‹ Назад» и подвал — от Нурали (её Screen), здесь только содержимое.
 import paths from '../data/paths.json'
+import adults from '../data/adults.json'
+import { adultFor, upcomingSlots, routeSteps, yearsKey, slotDate } from '../logic/adults.js'
 import { t, pick } from '../components/i18nStub.js' // заглушка — заменить на t() Нурали
 import Button from '../components/Button.jsx'
 import SourceNote from '../components/SourceNote.jsx'
 import MoneyTable from '../components/MoneyTable.jsx'
-import { meetings } from '../logic/meeting.js'
 import './Path.css'
 
 // «2026-10-28» → «28.10.2026»
@@ -19,6 +20,74 @@ function Checked({ item, testText }) {
   if (item.test) return <SourceNote tag={t('src.test')}>{testText}</SourceNote>
   if (item.checkedAt) return <SourceNote>{t('path.checked', { date: dmy(item.checkedAt) })}</SourceNote>
   return null
+}
+
+// «Поговорить со взрослым» — главное действие сайта: от экрана профессии к записи.
+// Имени и телефона взрослого нет и в данных: только роль, стаж, путь и время встреч.
+function Talk({ adult }) {
+  if (!adult) {
+    return (
+      <section className="talk" aria-labelledby="talk-title">
+        <h2 id="talk-title">{t('path.talkTitle')}</h2>
+        <p>{t('path.noAdult')}</p>
+      </section>
+    )
+  }
+  const slots = upcomingSlots(adult)
+  const langs = adult.langs.map((code) => t(`path.lang.${code}`)).join(', ')
+
+  return (
+    <section className="talk" aria-labelledby="talk-title">
+      <h2 id="talk-title">{t('path.talkTitle')}</h2>
+      <p className="talk-lead">{t('path.talkLead')}</p>
+
+      <article className="adult">
+        <h3>{pick(adult.role)}</h3>
+        <p className="adult-meta">
+          {t(yearsKey(adult.years), { n: adult.years })} · {pick(adult.employerType)}
+        </p>
+
+        <h4>{t('path.routeTitle')}</h4>
+        <ol className="adult-route">
+          {routeSteps(pick(adult.route)).map((step, i) => <li key={i}>{step}</li>)}
+        </ol>
+        <p className="adult-meta">{t('path.langs', { langs })}</p>
+
+        {slots.length > 0 ? (
+          <>
+            <h4>{t('path.nextTitle')}</h4>
+            <ul className="adult-slots">
+              {slots.map((slot) => (
+                <li key={slot.id}>
+                  <b>{slotDate(slot)}</b>
+                  <span>{t(`path.format.${slot.format}`)}</span>
+                </li>
+              ))}
+            </ul>
+            <Button href={`#/join/${adult.id}`}>{t('path.join')}</Button>
+            <p className="adult-group">{t('path.group')}</p>
+          </>
+        ) : (
+          <p className="adult-none">{t('path.noSlots')}</p>
+        )}
+        {adult.test && <SourceNote tag={t('src.test')}>{t('path.adultTest')}</SourceNote>}
+      </article>
+    </section>
+  )
+}
+
+// «Первый шаг» — что можно сделать уже сейчас, без записи и без взрослого
+function Door({ door }) {
+  return (
+    <section className="door" aria-labelledby="door-title">
+      <h2 id="door-title">{t('path.doorTitle')}</h2>
+      <p className="door-text">{pick(door.text)}</p>
+      {door.url && (
+        <a href={door.url} target="_blank" rel="noopener noreferrer">{t('path.doorLink')}</a>
+      )}
+      <Checked item={door} testText={t('path.doorTest')} />
+    </section>
+  )
 }
 
 export default function Path({ params }) {
@@ -36,9 +105,6 @@ export default function Path({ params }) {
   }
 
   const { employers } = path
-  const available = meetings()
-  const host = available.find(({ person }) => person.pathId === path.id)?.person
-  const other = available[0]?.person
 
   return (
     <main className="path">
@@ -76,22 +142,10 @@ export default function Path({ params }) {
 
       <MoneyTable pathId={path.id} />
 
-      <h2>{t('join.talk')}</h2>
-      {host ? (
-        <>
-          <p>{t('join.intro')}</p>
-          <Button href={'#/join/' + host.id}>{t('join.cta')}</Button>
-        </>
-      ) : (
-        <>
-          <p>{t('join.none')}</p>
-          {other && (
-            <Button variant="secondary" href={'#/path/' + other.pathId}>
-              {t('join.other', { role: pick(other.role) })}
-            </Button>
-          )}
-        </>
-      )}
+      <div className="path-next">
+        <Talk adult={adultFor(adults, path.id)} />
+        {path.door && <Door door={path.door} />}
+      </div>
     </main>
   )
 }
