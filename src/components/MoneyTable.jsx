@@ -145,9 +145,11 @@ export default function MoneyTable({ pathId }) {
         <input type="checkbox" checked={shared} onChange={(e) => setShared(e.target.checked)} />
         <span>{t('money.shared')}</span>
       </label>
-      {rows.map((row) => (
-        <City key={row.city} row={row} path={path} shared={shared} isBest={best === row.city} scale={scale} />
-      ))}
+      <div className="cities">
+        {rows.map((row) => (
+          <City key={row.city} row={row} path={path} shared={shared} isBest={best === row.city} scale={scale} />
+        ))}
+      </div>
       {best && <p className="msum">{t('money.best', { city: pick(cities[best].name) })}</p>}
       {noData.length > 0 && <p className="msum">{t('money.noCompare', { cities: joinNames(noData, t('ui.and')) })}</p>}
       <p className="mnote">{t('money.note')}</p>
