@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import Path from '../src/screens/Path.jsx'
 import { getSchool } from '../src/school.js'
 import { formatSlot, makeCode, meetings, requestUrl } from '../src/logic/meeting.js'
 import questions from '../src/data/questions.json'
@@ -7,6 +10,33 @@ import config from '../src/data/config.json'
 const demo = getSchool('')
 const options = meetings(demo)
 const draft = { code: 'ABC23456', slotId: 'demo-a1-s1', grade: '9', ids: ['q1', 'q3'] }
+
+describe('Переход из карточки профессии на Э5', () => {
+  const card = id => renderToStaticMarkup(createElement(Path, { params: { id } }))
+
+  it('показывает обе встречи и одну кнопку записи к электромонтёру', () => {
+    const html = card('electrician')
+    expect(html).toContain('17.12 · 14:30')
+    expect(html).toContain('18.12 · 15:00')
+    expect(html.match(/href="#\/join\/a1"/g)).toHaveLength(1)
+  })
+
+  it('скрывает запись без встреч или активного специалиста', () => {
+    expect(card('nurse')).not.toContain('#/join/')
+    expect(card('programmer')).not.toContain('#/join/')
+  })
+
+  it('не предлагает демо-встречи другой школе', () => {
+    vi.stubGlobal('location', { search: '?s=krg-pilot' })
+    try {
+      const html = card('electrician')
+      expect(html).not.toContain('#/join/')
+      expect(html).not.toContain('17.12')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+})
 
 describe('Встречи своей школы', () => {
   it('в демо доступны два времени электромонтёра', () => {

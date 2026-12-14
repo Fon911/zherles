@@ -5,8 +5,9 @@
 // Шапка с «‹ Назад» и подвал — от Нурали (её Screen), здесь только содержимое.
 import paths from '../data/paths.json'
 import adults from '../data/adults.json'
-import { adultFor, upcomingSlots, routeSteps, yearsKey, slotDate } from '../logic/adults.js'
-import { t, pick } from '../components/i18nStub.js' // заглушка — заменить на t() Нурали
+import { adultFor, routeSteps, yearsKey, slotDate } from '../logic/adults.js'
+import { meetings } from '../logic/meeting.js'
+import { t, pick } from '../i18n/index.js'
 import Button from '../components/Button.jsx'
 import SourceNote from '../components/SourceNote.jsx'
 import MoneyTable from '../components/MoneyTable.jsx'
@@ -33,7 +34,8 @@ function Talk({ adult }) {
       </section>
     )
   }
-  const slots = upcomingSlots(adult)
+  // Та же школа и то же время, что на Э5. Не обещаем недоступную запись.
+  const slots = meetings().filter(item => item.person.id === adult.id).slice(0, 2)
   const langs = adult.langs.map((code) => t(`path.lang.${code}`)).join(', ')
 
   return (
@@ -57,7 +59,7 @@ function Talk({ adult }) {
           <>
             <h4>{t('path.nextTitle')}</h4>
             <ul className="adult-slots">
-              {slots.map((slot) => (
+              {slots.map(({ slot }) => (
                 <li key={slot.id}>
                   <b>{slotDate(slot)}</b>
                   <span>{t(`path.format.${slot.format}`)}</span>

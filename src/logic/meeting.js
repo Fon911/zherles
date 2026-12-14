@@ -4,6 +4,7 @@ import config from '../data/config.json'
 import ru from '../i18n/ru.json'
 import kk from '../i18n/kk.json'
 import { getSchool } from '../school.js'
+import { upcomingSlots } from './adults.js'
 
 export const grades = ['8', '9', '10']
 
@@ -11,8 +12,8 @@ export const grades = ['8', '9', '10']
 export function meetings(school = getSchool(), people = adults) {
   const now = school.mode === 'local' ? Date.parse(config.demoNow) : Date.now()
   return people.filter(person => person.active && person.test).flatMap(person =>
-    person.slots
-      .filter(slot => slot.school === school.id && Date.parse(slot.start) > now)
+    upcomingSlots(person, now, Infinity)
+      .filter(slot => slot.school === school.id)
       .map(slot => ({ person, slot })),
   ).sort((a, b) => Date.parse(a.slot.start) - Date.parse(b.slot.start))
 }
