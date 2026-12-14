@@ -264,6 +264,21 @@ describe('казахский (включается флагом KK_REQUIRED)', (
     expect(Object.keys(ru).filter((key) => typeof kk[key] !== 'string' || kk[key].trim() === '')).toEqual([])
   })
 
+  it('в обоих словарях есть десять пунктов анкеты SUS', () => {
+    const keys = Array.from({ length: 10 }, (_, i) => 'sus.' + (i + 1))
+    for (const dict of [ru, kk]) {
+      expect(keys.filter(key => !dict[key]?.trim())).toEqual([])
+    }
+  })
+
+  it('при переводе сохраняются ключи и все подставляемые значения', () => {
+    const fields = text => (text.match(/\{\w+\}/g) ?? []).sort()
+    expect(Object.keys(kk).sort()).toEqual(Object.keys(ru).sort())
+    for (const key of Object.keys(ru)) {
+      expect(fields(kk[key]), key).toEqual(fields(ru[key]))
+    }
+  })
+
   it('нигде нет слова TODO — пустой перевод пишется пустой строкой', () => {
     const all = JSON.stringify({ files, ru, kk })
     expect(all.includes('TODO')).toBe(false)

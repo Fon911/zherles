@@ -4,6 +4,7 @@ import SourceNote from '../components/SourceNote.jsx'
 import StatusBanner from '../components/StatusBanner.jsx'
 import { Icon } from '../components/ChoiceIcon.jsx'
 import { t, useLang, pick } from '../i18n/index.js'
+import { isSampleSalary, salarySource } from '../i18n/salary.js'
 import { readAnswers, isComplete } from '../logic/answers.js'
 import { pickPaths, pathsWithSlots } from '../logic/pickPaths.js'
 import { formatRange } from '../logic/formatMoney.js'
@@ -39,18 +40,14 @@ function Salary({ path }) {
   if (!Number.isFinite(salary?.min) || !Number.isFinite(salary?.max) || salary.min > salary.max) {
     return <SourceNote>{t('paths.noSalary')}</SourceNote>
   }
-  const test = path.test || salary.test
-  const date = salary.date?.split('-').reverse().join('.')
   return (
     <div className="result-pay">
       <span>{t('paths.salary')}</span>
       <strong>{formatRange(salary)}</strong>
-      {test ? (
+      {isSampleSalary(salary) ? (
         <SourceNote tag={t('src.test')}>{t('src.notReal')}</SourceNote>
       ) : (
-        <SourceNote>
-          {[salary.source || t('paths.noSource'), date].filter(Boolean).join(', ')}
-        </SourceNote>
+        <SourceNote>{salarySource(salary)}</SourceNote>
       )}
     </div>
   )

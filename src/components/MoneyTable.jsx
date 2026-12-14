@@ -14,6 +14,7 @@ import { formatRange, formatSum, leftView, joinNames } from '../logic/formatMone
 import { moneyBar, barScale } from '../logic/moneyBar.js'
 import { t, pick } from './i18nStub.js' // заглушка — заменить на t() Нурали
 import SourceNote from './SourceNote.jsx'
+import { isSampleSalary, salarySource } from '../i18n/salary.js'
 import { useTweened, reducedMotion } from './useTweened.js'
 import './MoneyTable.css'
 
@@ -38,7 +39,7 @@ function sourceText(row, salary) {
   const dmy = (iso) => (iso ? iso.split('-').reverse().join('.') : null) // «2026-10-28» → «28.10.2026»
   const from = (test, source, date) => (test ? t('money.srcTest') : [source, dmy(date)].filter(Boolean).join(', '))
   return [
-    t('money.srcSalary') + ' ' + (salary ? from(salary.test, salary.source, salary.date) : t('money.noData')),
+    t('money.srcSalary') + ' ' + salarySource(salary),
     t('money.srcRent') + ' ' + from(city.rentTest, city.rentSource, city.rentDate)
       + (city.rentChecked === false ? ' (' + t('money.rentUnverified') + ')' : ''),
     t('money.srcFare') + ' ' + (city.fareChecked === false
@@ -89,7 +90,10 @@ function City({ row, path, shared, isBest, scale }) {
   const salary = path.salary[row.city]
   const view = leftView(row.left ? { min: leftMin, max: leftMax } : null)
   const parts = moneyBar(row, scale)
-  const test = Boolean(salary?.test || cities[row.city].rentTest || cities[row.city].fareTest)
+  const sampleCosts = cities[row.city].rentTest || cities[row.city].fareTest
+  const samplePay = salary && isSampleSalary(salary)
+  // Реальная вакансия может сочетаться с тестовой арендой или проездом.
+  const tag = samplePay ? t('src.test') : sampleCosts ? t('money.partialTest') : null
 
   return (
     <article ref={ref} className={isBest ? 'city city-best' : 'city'}>
@@ -124,7 +128,7 @@ function City({ row, path, shared, isBest, scale }) {
       </div>
       {view.kind === 'short' && <ShortLine text={t('money.short', { sum: view.sum })} />}
       {view.kind === 'mixed' && <ShortLine text={t('money.shortSome', { sum: view.short })} />}
-      <SourceNote tag={test ? t('src.test') : null}>{sourceText(row, salary)}</SourceNote>
+      <SourceNote tag={tag}>{sourceText(row, salary)}</SourceNote>
     </article>
   )
 }
