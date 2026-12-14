@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react'
 import paths from '../data/paths.json'
 import cities from '../data/cities.json'
 import config from '../data/config.json'
-import { moneyLeft } from '../logic/moneyStub.js' // заглушка — заменить на функцию Ислама
+import { moneyLeft } from '../logic/money.js' // функция Ислама (#55)
 import { formatRange, formatSum, leftView, joinNames } from '../logic/formatMoney.js'
 import { moneyBar, barScale } from '../logic/moneyBar.js'
 import { t, pick } from './i18nStub.js' // заглушка — заменить на t() Нурали

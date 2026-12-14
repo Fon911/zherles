@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest'
 import { moneyBar, barScale } from '../src/logic/moneyBar.js'
 import { tweenAt } from '../src/logic/tween.js'
-import { moneyLeft } from '../src/logic/moneyStub.js'
+import { moneyLeft } from '../src/logic/money.js'
 import paths from '../src/data/paths.json'
 import cities from '../src/data/cities.json'
 

@@ -1,7 +1,7 @@
 // Таблица денег (Ф2): как показываем числа + заглушка расчёта по договору с Исламом.
 import { describe, it, expect } from 'vitest'
 import { roundK, groupDigits, formatSum, formatRange, leftView, joinNames } from '../src/logic/formatMoney.js'
-import { moneyLeft } from '../src/logic/moneyStub.js'
+import { moneyLeft } from '../src/logic/money.js'
 import { t, pick } from '../src/components/i18nStub.js'
 import ru from '../src/i18n/ru.json'
 import kk from '../src/i18n/kk.json'
@@ -58,7 +58,7 @@ describe('joinNames: список городов словами', () => {
   })
 })
 
-describe('moneyLeft (заглушка по договору с Исламом)', () => {
+describe('moneyLeft (функция Ислама, договор с Федей)', () => {
   const cities = {
     krg: { rent1room: 100000, fareCashless: 120 },
     ast: { rent1room: 240000, fareCashless: 150 },
